@@ -2,7 +2,7 @@ Database structure
 ==================
 
 We should use an extra **client machine table**. Thus we can provide additional information,
-*description*, some kind of fingerprint, validity or *day of decomission*...
+*description*, some kind of fingerprint, validity or *day of decommission*...
 
 There is an n:m mapping for tokens to machines. And even a certain token can be mapped to one machine
 several times for different *remote.app-types*.
