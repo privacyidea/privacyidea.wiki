@@ -46,20 +46,5 @@ Database structure
 
 API
 ===
-Create a machine
------------------
 
-Delete a machine
------------------
-
-Show machines
---------------
-
-Create a configuration between machine and token including all options
-----------------------------------------------------------------------
-
-delete a config
----------------
-
-show all configs
-----------------
+[[concept/remote.app: database structure]]
