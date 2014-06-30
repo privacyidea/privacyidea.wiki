@@ -42,7 +42,7 @@ request the necessary information from the privacyIDEA server like "give me the 
 Database structure
 ==================
 
-[[concept remote.app: database structure]]
+[[concept/remote.app: database structure]]
 
 API
 ===
