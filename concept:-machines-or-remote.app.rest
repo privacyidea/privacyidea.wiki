@@ -1,3 +1,8 @@
+.. _remote_apps:
+
+Concept machines and remote apps
+================================
+
 This is related to issue #10
 
 It should be possible to not only support yubikeys for an LUKS machine, but any Tokentype
@@ -20,9 +25,42 @@ So we need to store information like:
  * remote.app-type
  * additional options depending on the remote.app-type like slot-number or username.
 
+Idea
+====
+
+Thus we could provide some kind of key management system like an SSH key management system.
+
+The remote.apps would be modules, that know how to handle the authentication items and provide them
+to the client. This behaviour of the remote.app-modules would dependent on the token type.
+The Yubikey-challenge-response auth item to be used with a SSH-app would have to be provided in a different way than an SSH key authentication item.
+
+This would also require to provide additional agents on client side. Such an agent could 
+request the necessary information from the privacyIDEA server like "give me the authorized keys for all users you know" and "give a challende and a response of the yubikey to fill the LUKS setup".
+
+*The response should be digitally signed.*
+
 Database structure
 ==================
+
+:ref:`Remote apps database structure`
 
 
 API
 ===
+Create a machine
+-----------------
+
+Delete a machine
+-----------------
+
+Show machines
+--------------
+
+Create a configuration between machine and token including all options
+----------------------------------------------------------------------
+
+delete a config
+---------------
+
+show all configs
+----------------
