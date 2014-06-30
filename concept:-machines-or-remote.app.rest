@@ -1,4 +1,4 @@
-This is related to issue #10.
+This is related to issue #10
 
 It should be possible to not only support yubikeys for an LUKS machine, but any Tokentype
 for any kind of Remote.App on a client machine.
@@ -19,3 +19,10 @@ So we need to store information like:
 * machine name, machine_ip or fingerprint
 * remote.app-type
 * additional options depending on the remote.app-type like slot-number or username.
+
+Database structure
+==================
+
+
+API
+===
