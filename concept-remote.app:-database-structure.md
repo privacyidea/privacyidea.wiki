@@ -11,3 +11,5 @@ the *remote.app-type*. If this is an identifier a string or a reference to anoth
 determined..
 
 Finally the the mapping table needs to have additional options (1:n). An **option table** might contain *key* *values* with a foreign key to the *token machine mapping table*.
+
+[Next](concept remote.app: API)
