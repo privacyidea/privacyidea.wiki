@@ -47,4 +47,4 @@ Database structure
 API
 ===
 
-[[concept/remote.app: database structure]]
+[[concept/remote.app: API]]
