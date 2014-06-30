@@ -4,7 +4,6 @@ It should be possible to not only support yubikeys for an LUKS machine, but any 
 for any kind of Remote.App on a client machine.
 
 This can be:
-
  * yubikeys with LUKS
  * password with LUKS
  * yubikey (Challenge Response) with SSH
@@ -16,7 +15,6 @@ This can be:
  ...
 
 So we need to store information like:
-
  * tokenserial or tokenid
  * machine name, machine_ip or fingerprint
  * remote.app-type
