@@ -20,3 +20,5 @@ show  configs
 -------------
 A machine could use this API call to get the config this machine and a certain application like:
 "give me the configuration for ME-machine and SSH".
+
+This configuration would be digitally signed and the client could verify the genuineness of the provided configuration.
