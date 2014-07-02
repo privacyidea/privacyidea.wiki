@@ -4,29 +4,35 @@ API
 Create a machine
 -----------------
 
-   /admin/machinecreate?name=machine1&ip=1.2.3.4&desc="Some machine"
+`   /machine/create?name=machine1&ip=1.2.3.4&desc="Some machine"`
 
 Will create a machine with a unique name.
 
 Delete a machine
 -----------------
 
-   /admin/machinedelete?name=machine1
+`   /machine/delete?name=machine1`
 
 Delete the machine if it exist
 
 Show machines
 --------------
 
-   /admin/machineshowname=machine1
+`   /machine/show?name=machine1`
 
 Either list all machines or only one
 
 Create a configuration between machine and token including all options
 ----------------------------------------------------------------------
 
+`/machine/addtoken?machine=....&serial=...&apptype=....`
+
 delete a config
 ---------------
+
+`/machine/deltoken?machine=....&serial=...&apptype=....`
+
+This is the unique tuple of (machine, serial, apptype) ???
 
 show  configs
 -------------
