@@ -32,7 +32,12 @@ delete a config
 
 `/machine/deltoken?machine=....&serial=...&apptype=....`
 
-This is the unique tuple of (machine, serial, apptype) ???
+This is the unique tuple of (machine, serial, apptype)
+
+If a token is deleted SQLA should not complain about the token_id foreign key. 
+Rather is should delete this configuration, to.
+The normal use case is to delete a token and not to care about, on which machines this token was allowed
+to be used.
 
 show  configs
 -------------
