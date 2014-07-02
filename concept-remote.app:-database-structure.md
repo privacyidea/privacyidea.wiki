@@ -12,4 +12,10 @@ determined..
 
 Finally the the mapping table needs to have additional options (1:n). An **option table** might contain *key* *values* with a foreign key to the *token machine mapping table*.
 
+Tables:
+
+* ClientMachine
+* MachineToken
+* MachineOptions 
+
 [[Next|concept remote.app: API]]
