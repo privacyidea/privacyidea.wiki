@@ -1,4 +1,3 @@
-.. _remote_apps:
 
 Concept machines and remote apps
 ================================
@@ -40,11 +39,25 @@ request the necessary information from the privacyIDEA server like "give me the 
 *The response should be digitally signed.*
 
 Database structure
-==================
+------------------
 
 [[concept/remote.app: database structure]]
 
-API
-===
+API for machines and tokens
+---------------------------
 
 [[concept/remote.app: API]]
+
+Provide authentication items to the client
+-------------------------------------------
+The system knows **client machines** and which **tokens** are valid on this client machine and which **application** can be used with this token on the client machine.
+
+Now the **client** must be able to fetch the information, that belongs to him.
+
+**TODO**: Somehow the server should identify the client.
+
+This is a very first draft:
+
+`/machine/gettokenapps?machine=<name>`
+
+...will return the list of the tokens with its apps and the correponding authentication items for the apps.
