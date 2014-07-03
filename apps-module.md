@@ -27,6 +27,15 @@ For tokentype *Yubikey/CR* we can return everything, that is needed for pam_yubi
 
 LUKS app module
 ================
+We do not need to worry about users here.
+
+But: We need to determine the LUKS key slots. These should be stored in the additional options table.
+
+The following data will be retrieved:
+* **key slot**
+* **password** for token type password
+* **Challenge** and **Response** for token type Yubikey/CR in conjunction with https://github.com/cornelinux/yubikey-luks
+
 
 
 
