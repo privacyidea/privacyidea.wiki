@@ -41,7 +41,9 @@ Create a configuration between machine and token including all options
 
 `/machine/addtoken?machine=....&serial=...&apptype=....`
 
+At the command line:
 
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C machine_addtoken --name=m4 --serial=OATH00013752 --app=SSH`
 
 delete a config
 ---------------
@@ -55,9 +57,18 @@ Rather is should delete this configuration, to.
 The normal use case is to delete a token and not to care about, on which machines this token was allowed
 to be used.
 
+At the command line:
+
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C machine_deltoken --name=m4 --serial=OATH00013752 --app=SSH`
+
+
 show  configs
 -------------
 A machine could use this API call to get the config this machine and a certain application like:
 "give me the configuration for ME-machine and SSH".
 
 This configuration would be digitally signed and the client could verify the genuineness of the provided configuration.
+
+At the command line:
+
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C machine_showtoken`
