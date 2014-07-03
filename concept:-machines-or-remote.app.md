@@ -64,3 +64,5 @@ This is a very first draft:
 At the command line:
 
 `./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C machine_getauth --name=m4`
+
+The type and contents of the authentication items are determined by the [[apps module]] and the token type.
