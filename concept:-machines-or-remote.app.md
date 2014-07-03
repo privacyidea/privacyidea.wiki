@@ -1,4 +1,3 @@
-
 Concept machines and remote apps
 ================================
 
@@ -61,3 +60,7 @@ This is a very first draft:
 `/machine/gettokenapps?machine=<name>`
 
 ...will return the list of the tokens with its apps and the correponding authentication items for the apps.
+
+At the command line:
+
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C machine_getauth --name=m4`
