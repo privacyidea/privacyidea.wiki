@@ -1,0 +1,35 @@
+Apps Modules can be things like SSH, Local or LUKS.
+
+First some concrete thoughts so that we create an abstraction layer.
+
+OTP PIN
+--------
+ouch! We can not retrieve the OTP PIN, since it is usually hashed.
+We could however only retrieve the OTP PIN, if it is encrypted in the token database.
+The retrieving client then know, if no OTP PIN is returned, it can not be used.
+
+SSH app module
+==============
+For tokens like *password* and *spass* the Password (or nothing in case of *spass*) needs to be returned.
+We also should return the **usernames** of the token owners, so that the client can adapt the passwords of the corresponding users.
+
+**Possibility 2**: We only retrieve the token serial and the mapping to the local users is done by the client.
+
+For tokentype *HMAC* or *TOTP* --- hm --- should we really return the HMAC seed???
+
+
+local app module
+=================
+I think in fact it is the same as for SSH plus:
+
+For tokentype *Yubikey/CR* we can return everything, that is needed for pam_yubikey (in fact the key?) to do local (offline) authentication.
+(Yubikey/CR will not work with SSH, as the Yubikey needs to be plugged in where pam_yubikey is running - which in fact is the ssh server...)
+
+LUKS app module
+================
+
+
+
+
+
+
