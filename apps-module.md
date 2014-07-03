@@ -1,5 +1,7 @@
 Apps Modules can be things like SSH, Local or LUKS.
 
+These must be modules that can easily be written anew, since we can not anticipate all local/offline applications.
+
 First some concrete thoughts so that we create an abstraction layer.
 
 OTP PIN
