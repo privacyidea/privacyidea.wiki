@@ -15,7 +15,10 @@ We also should return the **usernames** of the token owners, so that the client 
 
 **Possibility 2**: We only retrieve the token serial and the mapping to the local users is done by the client.
 
-For tokentype *HMAC* or *TOTP* --- hm --- should we really return the HMAC seed???
+For token type *HMAC* or *TOTP* --- hm --- should we really return the HMAC seed???
+
+For the new token type SSHKEY we retrieve the public key, which will be put into the authorized_keys of
+the corresponding user.
 
 
 local app module
