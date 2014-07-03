@@ -8,12 +8,22 @@ Create a machine
 
 Will create a machine with a unique name.
 
+Also privacyideaadm contains the command:
+
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C createmachine --name=Test1234 ip=12.12.12.12`
+
 Delete a machine
 -----------------
 
 `   /machine/delete?name=machine1`
 
 Delete the machine if it exist
+
+
+Also privacyideaadm contains the command:
+
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C deletemachine --name=Test1234`
+
 
 Show machines
 --------------
@@ -22,10 +32,16 @@ Show machines
 
 Either list all machines or only one
 
+Also privacyideaadm contains the command:
+
+`./privacyideaadm -U http://localhost:5001 --admin=admin2@admin -C showmachine`
+
 Create a configuration between machine and token including all options
 ----------------------------------------------------------------------
 
 `/machine/addtoken?machine=....&serial=...&apptype=....`
+
+
 
 delete a config
 ---------------
