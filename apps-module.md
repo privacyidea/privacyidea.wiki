@@ -15,6 +15,8 @@ SSH app module
 For tokens like *password* and *spass* the Password (or nothing in case of *spass*) needs to be returned.
 We also should return the **usernames** of the token owners, so that the client can adapt the passwords of the corresponding users.
 
+Hm, the model should not only allow to assign a token to a client-app but either to assign a user to the client-app. In case of SSH then all tokens of the user, that are able to work with SSH would be passed to the client. The user/tokenowner would be located/matched on the client. Thus we do not need to add a username to the options.
+
 **Possibility 2**: We only retrieve the token serial and the mapping to the local users is done by the client.
 
 For token type *HMAC* or *TOTP* --- hm --- should we really return the HMAC seed???
