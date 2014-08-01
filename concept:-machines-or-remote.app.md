@@ -53,7 +53,7 @@ The system knows **client machines** and which **tokens** are valid on this clie
 
 Now the **client** must be able to fetch the information, that belongs to him.
 
-The way the information is deliver for a certain app to the client is defined by [[app modules]].
+The way the information is deliver for a certain app to the client is defined by an [[apps module]].
 
 **TODO**: Somehow the server should identify the client.
 
