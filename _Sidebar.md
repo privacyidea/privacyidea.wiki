@@ -2,5 +2,6 @@
 
 [[concept: machines or remote.app]]
 
+# Salt
 
 [[salt]]
