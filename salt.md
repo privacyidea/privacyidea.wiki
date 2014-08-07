@@ -34,7 +34,7 @@ If we would like to add a new key, we would do it like this:
 If we need to delete an old, existing key, we can do it like this:
 
 `import salt.client`
-`local = salt.client.LocalClient()`
+`local = salt.client.LocalClient(c_path='/etc/salt/master')`
 `local.cmd('salt-minion', 'ssh.rm_auth_key', kwarg={"user": "cornelius", "key": "aaa1234"})`
 
 
