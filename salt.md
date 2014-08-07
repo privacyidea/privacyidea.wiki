@@ -27,17 +27,17 @@ If we are wondering, what ssh keys the user "cornelius" has on the client "salt-
 If we would like to add a new key, we would do it like this:
 (hm, which will only work, if the client is online! :-/ )
 
-`import salt.client`
-`local = salt.client.LocalClient()`
-`local.cmd('salt-minion', 'ssh.set_auth_key', kwarg={"user": "cornelius", "config": "some description", "key": "aaa1234", "enc": "ssh-rsa"})`
+    import salt.client
+    local = salt.client.LocalClient()
+    local.cmd('salt-minion', 'ssh.set_auth_key', kwarg={"user": "cornelius", "config": "some description", "key": "aaa1234", "enc": "ssh-rsa"})
 
 If we need to delete an old, existing key, we can do it like this:
 
-`import salt.client`
-`local = salt.client.LocalClient(c_path='/etc/salt/master')`
-`local.cmd('salt-minion', 'ssh.rm_auth_key', kwarg={"user": "cornelius", "key": "aaa1234"})`
+    import salt.client
+    local = salt.client.LocalClient(c_path='/etc/salt/master') 
+    local.cmd('salt-minion', 'ssh.rm_auth_key', kwarg={"user": "cornelius", "key": "aaa1234"})
 
-
+[[salt/setup user acl]]
 
 
 
