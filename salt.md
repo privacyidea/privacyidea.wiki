@@ -4,11 +4,11 @@ http://docs.saltstack.com/en/latest/ref/modules/index.html
 
 Write a new key to the client machine:
 
-`salt 'salt-minion' ssh.set_auth_key user='cornelius' key='AAAA....Q==' enc='ssh-rsa' comment="New Key"`
+    salt 'salt-minion' ssh.set_auth_key user='cornelius' key='AAAA....Q==' enc='ssh-rsa' comment="New Key"
 
 The key can also be pushed from a file:
 
-`salt 'salt-minion' ssh.set_auth_key user='cornelius' source=<file>`
+    salt 'salt-minion' ssh.set_auth_key user='cornelius' source=<file>
 
 ## Integration with privacyIDEA?
 
