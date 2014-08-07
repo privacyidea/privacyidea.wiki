@@ -20,9 +20,9 @@ Salt provides an API (http://docs.saltstack.com/en/latest/ref/clients/), which c
 
 If we are wondering, what ssh keys the user "cornelius" has on the client "salt-minion" we could run the following python code with a local salt-master:
 
-`import salt.client`
-`local = salt.client.LocalClient()`
-`local.cmd('salt-minion', 'ssh.auth_keys', kwarg={ "user": "cornelius" }`
+`import salt.client
+local = salt.client.LocalClient()
+local.cmd('salt-minion', 'ssh.auth_keys', kwarg={ "user": "cornelius" }`
 
 If we would like to add a new key, we would do it like this:
 (hm, which will only work, if the client is online! :-/ )
