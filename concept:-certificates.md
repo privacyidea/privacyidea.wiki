@@ -5,9 +5,9 @@ Each **module** may define:
 
 * what is contained in the certificate
 * How the certificate is obtained, e.g.
-** issued from a CA
-** fetched from a Web API
-** imported from a file...
+  * issued from a CA
+  * fetched from a Web API
+  * imported from a file...
 
 You can define **instances** from those modules.
 
