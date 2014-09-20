@@ -17,3 +17,11 @@ You can define **instances** from those modules.
 * if an administrator interaction is required (like an RA)
 * If the user needs to enter additional input information
 Policies will be different for different modules. 
+
+### TokenType
+Should the tokentype be "certificate"? SHould there be different tokentypes for different certificates
+or should it be one toketype=certificate and be there additional attributes for the tokentype "certificate".
+
+One Day we might support smartcards. A smartcard could contain several certificates, so what would be the relations between certificates and a smartcard?
+Or will there be a tokentype=smartcard and will there be relations between different tokentokens, i.e. a token might contain other tokens. (like a smartcard may contain other certificates)
+
