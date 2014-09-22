@@ -38,4 +38,4 @@ Should a certificate module implement the CMP Certificate Manatement Protocol?
 http://tools.ietf.org/html/rfc4210
 https://en.wikipedia.org/wiki/Certificate_Management_Protocol
 
-Javascript CertEnroll/keygen (https://stackoverflow.com/questions/9197484/generating-client-side-certificates-in-browser-and-signing-on-server/9198400#9198400)
+Javascript CertEnroll/[html keygen](http://www.w3schools.com/tags/tag_keygen.asp) (https://stackoverflow.com/questions/9197484/generating-client-side-certificates-in-browser-and-signing-on-server/9198400#9198400)
