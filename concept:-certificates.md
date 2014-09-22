@@ -2,6 +2,8 @@ This is ment to work out the issue #24.
 
 ### Cert Rollout API
 
+#### Module
+
 There should be base class for modules to enroll soft-certificates to the users browser.
 Each **module** may define:
 
@@ -11,7 +13,11 @@ Each **module** may define:
   * fetched from a Web API
   * imported from a file...
 
+#### instance
+
 You can define **instances** from those modules.
+
+#### Policies
 
 **Policies** must be defined, that define:
 * how many certificates a user may posses
