@@ -27,3 +27,7 @@ or should it be one toketype=certificate and be there additional attributes for 
 One Day we might support smartcards. A smartcard could contain several certificates, so what would be the relations between certificates and a smartcard?
 Or will there be a tokentype=smartcard and will there be relations between different tokentokens, i.e. a token might contain other tokens. (like a smartcard may contain other certificates)
 
+### Thoughts
+Should a certificate module implement the CMP Certificate Manatement Protocol?
+http://tools.ietf.org/html/rfc4210
+https://en.wikipedia.org/wiki/Certificate_Management_Protocol
