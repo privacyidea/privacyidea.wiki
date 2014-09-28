@@ -39,3 +39,6 @@ http://tools.ietf.org/html/rfc4210
 https://en.wikipedia.org/wiki/Certificate_Management_Protocol
 
 Javascript CertEnroll/[html keygen](http://www.w3schools.com/tags/tag_keygen.asp) (https://stackoverflow.com/questions/9197484/generating-client-side-certificates-in-browser-and-signing-on-server/9198400#9198400)
+
+https://help.ubuntu.com/community/GnuTLS
+https://pypi.python.org/pypi/python-gnutls/
