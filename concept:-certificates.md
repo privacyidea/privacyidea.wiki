@@ -34,7 +34,7 @@ This information should be stored in the tokeninfo database field.
 The certificate itself needs to be stored somewhere else. Eventually we need to enhance the database model?
 The otpkey should only contain the private key, if the private key is stored on the server!
 
-see 
+see [[concept: certificates/database]]
 
 One Day we might support smartcards. A smartcard could contain several certificates, so what would be the relations between certificates and a smartcard?
 Or will there be a `tokentype=smartcard` and will there be relations between different tokentokens, i.e. a token might contain other tokens. (like a smartcard may contain other certificates)
