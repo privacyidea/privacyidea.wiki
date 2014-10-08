@@ -33,8 +33,30 @@ or should it be one toketype=certificate and be there additional attributes for 
 One Day we might support smartcards. A smartcard could contain several certificates, so what would be the relations between certificates and a smartcard?
 Or will there be a tokentype=smartcard and will there be relations between different tokentokens, i.e. a token might contain other tokens. (like a smartcard may contain other certificates)
 
+### Authentication
+Authentication is usually performed against the application.
+But maybe it could also be performed against privacyIDEA by adding an additional controller
+
+   /validate/certcheck
+
+which is only accessible with the correct client certificate.
+In apache we could setup an on-directory-verification:
+
+<pre>
+    SSLCACertificatePath
+    &lt;location /validate/certcheck&gt;
+    SSLVerifyClient require
+    &lt;location&gt;
+</pre>
+
+(see https://httpd.apache.org/docs/2.2/mod/mod_ssl.html#sslverifyclient)
+
+The `SSLCACertificatePath` would contain all CAs managed by privacyIDEA.
+
+
+
 ### Thoughts
-Should a certificate module implement the CMP Certificate Manatement Protocol?
+Should a certificate module implement the CMP Certificate Management Protocol?
 http://tools.ietf.org/html/rfc4210
 https://en.wikipedia.org/wiki/Certificate_Management_Protocol
 
