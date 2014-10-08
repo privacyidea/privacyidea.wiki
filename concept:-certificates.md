@@ -4,7 +4,7 @@ This is ment to work out the issue #24.
 
 #### Module
 
-There should be base class for modules to enroll soft-certificates to the users browser.
+There should be a base class for modules to enroll soft-certificates to the users browser.
 Each **module** may define:
 
 * what is contained in the certificate
@@ -20,15 +20,19 @@ You can define **instances** from those modules.
 #### Policies
 
 **Policies** must be defined, that define:
-* how many certificates a user may posses
+* how many certificates a user may possess
 * from which instance a user is allowed to get certificates
 * if an administrator interaction is required (like an RA)
 * If the user needs to enter additional input information
 Policies will be different for different modules. 
 
 ### TokenType
-Should the tokentype be "certificate"? SHould there be different tokentypes for different certificates
-or should it be one toketype=certificate and be there additional attributes for the tokentype "certificate".
+The tokentype should be "certificate".
+The tokeninformation needs to contain additional attributes to tell, which module-instance is used with this certificate.
+
+This information should be stored in the tokeninfo database field.
+The certificate itself needs to be stored somewhere else. Eventually we need to enhance the database model?
+The otpkey should only contain the private key, if the private key is stored on the server!
 
 One Day we might support smartcards. A smartcard could contain several certificates, so what would be the relations between certificates and a smartcard?
 Or will there be a tokentype=smartcard and will there be relations between different tokentokens, i.e. a token might contain other tokens. (like a smartcard may contain other certificates)
