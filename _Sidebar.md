@@ -1,7 +1,7 @@
-# Start App Modules
+# Shortcuts
 
 [[concept: machines or remote.app]]
 
-# Salt
+[[concept: certificates]]
 
 [[salt]]
