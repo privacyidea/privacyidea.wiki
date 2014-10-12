@@ -7,7 +7,7 @@ If you are looking for other interfomation, please go here:
 
 [API description](http://api.privacyidea.org)
 
-[Documentation](http://privacyidea.org/doc/latest/)
+[Documentation](http://privacyidea.org/doc/current/)
 
 # Concepts
 
