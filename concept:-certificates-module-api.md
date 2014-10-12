@@ -30,10 +30,10 @@ The user has created a certificate request on his own and only sends the request
 Ask the module-instance what certificate types it can provide.
 This could return a dictionary with information about the certtypes and the allowed keylength and validity periods
 
-`
+<pre>
 {"type1": {"keylen": "2048"},
           {"validity": "760"},
  "type2": {"keylen": "4096"},
           {"validity": "2000"},
 }
-`
+</pre>
