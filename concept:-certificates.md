@@ -17,6 +17,8 @@ Each **module** may define:
 
 You can define **instances** from those modules.
 
+see [[concept: certificates/module-api]]
+
 #### Policies
 
 **Policies** must be defined, that define:
