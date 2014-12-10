@@ -1,7 +1,7 @@
 Welcome to the privacyidea wiki!
 This wiki is used for development purposes. To create ideas and concepts.
 
-If you are looking for other interfomation, please go here:
+If you are looking for other infomation, please go here:
 
 [privacyIDEA Homepage](http://privacyidea.org)
 
@@ -14,3 +14,5 @@ If you are looking for other interfomation, please go here:
 [[concept: machines or remote.app]]
 
 [[concept: certificates]]
+
+[[concept: policies]]
