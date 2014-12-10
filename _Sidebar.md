@@ -4,4 +4,6 @@
 
 [[concept: certificates]]
 
+[[concept: policies]]
+
 [[salt]]
