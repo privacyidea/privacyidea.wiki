@@ -1,8 +1,37 @@
 Database structure
 ==================
+The Machines
+------------
+Just like the UserIdResolvers the machines should not be defined in privacyIDEA.
+THere are other source, where machines are already contained. This can be LDAP directories like the active directory or some managing tools like puppet, chef or salt.
 
-We should use an extra **client machine table**. Thus we can provide additional information,
-*description*, some kind of fingerprint, validity or *day of decommission*...
+So we define *MachineResolvers* to access *MachineStores*.
+
+=> Table **MachineResolver** and **MachineResolverConfig**
+
+MachineResolver:
+* id
+* name
+* type
+* isactive
+
+MachineResolverConfig:
+* id
+* machine_id (ForeignKey)
+* Key
+* Value
+* Type
+* Description
+
+This way we can address all possible MachineStores.
+
+The first MachineResolverType to implement would be the Active Directory Resolver to fetch Machine definitions from Active Directory, SAMBA4 or Univention Corporate Server.
+(see Issue #96)
+
+> At the moment it is not planned to have a concept for grouping several MachineResolvers. So the system will know all machines found by all active resolvers.
+
+Relation tables
+---------------
 
 There is an n:m mapping for tokens to machines. And even a certain token can be mapped to one machine
 several times for different *remote.app-types*.
@@ -21,7 +50,7 @@ Finally the the mapping table needs to have additional options (1:n). An **optio
 
 Tables:
 
-* Machine (the actual client machine)
+* MachineResolvers (the machines)
 * MachineToken (to assign tokens to machines + apps, like LUKS)
 * MachineUser (to assign users to machines + apps, like SSH)
 * MachineTokenOptions 
