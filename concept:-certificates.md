@@ -13,6 +13,22 @@ Each **module** may define:
   * fetched from a Web API
   * imported from a file...
 
+So this **CA connector base class** needs the following methods:
+
+* request cert
+  * create key server side
+  * create key on client side
+  * via PKCS10
+* pending certificates
+  * CA Manager approval
+  * the token/init of would not create a certificate but a pending certificate request, that needs to be approved by a CA manager. So we need some kind of approve method.
+* get_templates
+  * Does the CA provide some kind of certificate templates
+* publish cert
+  * The certificate might get published somewhere
+* publish CRL
+
+
 #### instance
 
 You can define **instances** from those modules.
