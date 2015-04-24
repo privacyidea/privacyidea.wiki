@@ -31,7 +31,7 @@ So this **CA connector base class** needs the following methods:
 
 #### instance
 
-You can define **instances** from those modules.
+You can define **instances** from those modules / CA Connector types.
 
 see [[concept: certificates/module-api]]
 
@@ -46,7 +46,7 @@ Policies will be different for different modules.
 
 ### TokenType
 The tokentype should be "certificate".
-The tokeninformation needs to contain additional attributes to tell, which module-instance is used with this certificate.
+The tokeninformation needs to contain additional attributes to tell, which module-instance is used with this certificate. A certificate can be imported to or created by privacyIDEA (via the CA connector). 
 
 This information should be stored in the tokeninfo database field.
 The certificate itself needs to be stored somewhere else. Eventually we need to enhance the database model?
