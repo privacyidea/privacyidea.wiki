@@ -61,6 +61,8 @@ Enroll A Certificate Token: [[concept: certificates/enroll]]
 
 ### Authentication
 
+see [[concept: certificates:/authentication]]
+
 Authentication is usually performed against the application.
 But maybe it could also be performed against privacyIDEA by adding an additional controller
 
