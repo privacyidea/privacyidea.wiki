@@ -33,6 +33,8 @@ So this **CA connector base class** needs the following methods:
 
 You can define **instances** from those modules / CA Connector types.
 
+see [[concept: certificates/rest-api]]
+
 see [[concept: certificates/module-api]]
 
 #### Policies
