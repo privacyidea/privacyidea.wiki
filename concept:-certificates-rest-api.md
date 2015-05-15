@@ -7,18 +7,18 @@ The function *save_caconnector*, *delete_caconnector*... in the module lib/cacon
 REST API
 ========
 
-GET /ca/[name]
----------------
+GET /caconnector/[name]
+-----------------------
 
    returns the list of all CA connectors or a specific CA connector
 
-POST /ca/[name]
-----------------
+POST /caconnector/[name]
+------------------------
 
    create a new or update a CA connector
 
-DEL /ca/[name]
----------------
+DEL /caconnector/[name]
+-----------------------
 
    Delete a CA connector
 
