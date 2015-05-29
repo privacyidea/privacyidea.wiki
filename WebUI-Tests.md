@@ -1,4 +1,4 @@
-# Test for the WebUI
+# Tests for the WebUI
 
 ## Administrator
 
