@@ -9,6 +9,9 @@ If you are looking for other information, please go here:
 
 # Tests
 
+Testing of the Database Layer, the Libraries and the REST API happens here:
+https://github.com/privacyidea/privacyidea/tree/master/tests
+
 [[WebUI Tests]]
 
 # Concepts
