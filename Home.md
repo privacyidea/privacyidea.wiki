@@ -7,6 +7,10 @@ If you are looking for other information, please go here:
 
 [Documentation](http://privacyidea.readthedocs.org)
 
+# Tests
+
+[[WebUI Tests]]
+
 # Concepts
 
 [[concept: machines or remote.app]]
