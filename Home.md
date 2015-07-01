@@ -21,3 +21,5 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 [[concept: certificates]]
 
 [[concept: policies]]
+
+[[conecpt: statistics]]
