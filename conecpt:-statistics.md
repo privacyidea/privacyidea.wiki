@@ -9,6 +9,10 @@ More interesting questions are:
     -> There might be tokens, that are not used for a while anymore. Find these tokens and delete them.
   * most often used/failed tokens
 
+* PIN reset, Token sync. What are the most often *helpdesk tasks* and who or which group (realm/resolver)
+  causes them. In a more complex setup, this can be used to identitify costs for the help desk or identity
+  where users need additional trainings.
+
 * development over time. Are there users or tokens, where the failed authentication rises with the time?
 
 * administrative actions.
