@@ -19,3 +19,6 @@ More interesting questions are:
   * Who is the most active admin.
   * Indicate which actions are used by admins, which actions are never used. This information can be used to
     strip down the admin rights or to ring alarm bells if some actions occur to often...
+
+Each *statistic use case* should have a real "use" which could also result in consequences or actions to be taken.
+There should be a way to define such *statistic use cases*. May also by using a github repository.
