@@ -22,4 +22,4 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 [[concept: policies]]
 
-[[conecpt: statistics]]
+[[concept: statistics]]
