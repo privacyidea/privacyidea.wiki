@@ -45,3 +45,13 @@ The user *daemon* had 4231 successful authentications and 2 unsuccessful authent
 Plot it:
 
     validate.groupby(['user', 'success']).size().plot(kind="bar")
+
+### Only plot failed requests:
+
+To filter the DataFrame for only failed requests:
+
+    validate[validate.success==0]  
+
+or
+
+    validate[validate.success.isin([0])]
