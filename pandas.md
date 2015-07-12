@@ -19,4 +19,9 @@ Now we can start to pull statistics information from the database and also put t
 
     df.administrator.dropna().value_counts().plot(kind="bar")
 
+### Statistics about validate-requests
+
+The most interesting part might be to get information about user authenticating, failing to authenticate, which user authenticates etc.
+
+   validate = DataFrame(engine.execute("select * from pidea_audit where action like '%% /validate/check'").fetchall())
 
