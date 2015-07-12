@@ -23,5 +23,5 @@ Now we can start to pull statistics information from the database and also put t
 
 The most interesting part might be to get information about user authenticating, failing to authenticate, which user authenticates etc.
 
-   validate = DataFrame(engine.execute("select * from pidea_audit where action like '%% /validate/check'").fetchall())
+    validate = DataFrame(engine.execute("select * from pidea_audit where action like '%% /validate/check'").fetchall())
 
