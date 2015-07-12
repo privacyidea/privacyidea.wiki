@@ -22,3 +22,7 @@ More interesting questions are:
 
 Each *statistic use case* should have a real "use" which could also result in consequences or actions to be taken.
 There should be a way to define such *statistic use cases*. May also by using a github repository.
+
+== Technical Thoughts
+
+[[ pandas ]]
