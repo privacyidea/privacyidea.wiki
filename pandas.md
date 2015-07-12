@@ -41,3 +41,7 @@ And we can get the user with the most failed requests:
     dtype: int64
 
 The user *daemon* had 4231 successful authentications and 2 unsuccessful authentications.
+
+Plot it:
+
+    validate.groupby(['user', 'success']).size().plot(kind="bar")
