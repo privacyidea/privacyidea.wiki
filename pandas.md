@@ -9,7 +9,14 @@ We can import the audit table as a DataFrame to pandas like this::
 
     df = DataFrame(rows, columns=result.keys())
 
-Now we can start to pull statistics information from the database and also put them into plots like, the most often used token serial::
+Now we can start to pull statistics information from the database and also put them into plots like, 
+
+### the most often used token serial:
 
     df['serial'].value_counts().plot(kind='barh', rot=10)
+
+### Who were the active administrators?
+
+    df.administrator.dropna().value_counts().plot(kind="bar")
+
 
