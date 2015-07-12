@@ -46,7 +46,7 @@ Plot it:
 
     validate.groupby(['user', 'success']).size().plot(kind="bar")
 
-### Only plot failed requests:
+#### Only plot failed requests:
 
 To filter the DataFrame for only failed requests:
 
@@ -55,3 +55,7 @@ To filter the DataFrame for only failed requests:
 or
 
     validate[validate.success.isin([0])]
+
+Then plot the graph
+
+    validate[validate.success==0].groupby('user').size().plot(kind="bar")
