@@ -28,3 +28,16 @@ The most interesting part might be to get information about user authenticating,
 So we can return the number of successful authentications and failed authentications:
 
     validate.success.value_counts()
+
+And we can get the user with the most failed requests:
+
+    In [130]: validate.groupby(['user', 'success']).size()
+    Out[130]: 
+    user    success
+            0             9
+            1            37
+    daemon  1          4231
+    deamon  0             2
+    dtype: int64
+
+The user *daemon* had 4231 successful authentications and 2 unsuccessful authentications.
