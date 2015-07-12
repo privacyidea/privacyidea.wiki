@@ -73,3 +73,8 @@ This are all administrator actions. But these also contain things like GET /real
     df.administrator.dropna().groupby(df.action).size().plot(kind="barh")
 
 We probably only want to see the token actions. POST/GET /token/*
+We could do it this way:
+
+    df[df.action.isin(["POST /token/init", "DELETE /token/<serial>"])].groupby(df.action).size().plot(kind="bar")
+
+Then we need to define the list of (Helpdesl)-Actions, we want to see in the statistics.
