@@ -25,3 +25,6 @@ The most interesting part might be to get information about user authenticating,
 
     validate = DataFrame(engine.execute("select * from pidea_audit where action like '%% /validate/check'").fetchall())
 
+So we can return the number of successful authentications and failed authentications:
+
+    validate.success.value_counts()
