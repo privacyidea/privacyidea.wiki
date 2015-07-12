@@ -64,3 +64,12 @@ or by serial
 
     validate[validate.success==0].groupby('serial').size().plot(kind="bar")
 
+## PIN resets and other administrative actions
+
+Interesting question is: what is the helpdesk doing. Where is the money lost?
+
+This are all administrator actions. But these also contain things like GET /realm...
+
+    df.administrator.dropna().groupby(df.action).size().plot(kind="barh")
+
+We probably only want to see the token actions. POST/GET /token/*
