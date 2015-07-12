@@ -1,6 +1,6 @@
 # Shortcuts
 
-[[conecpt: statistics]]
+[[concept: statistics]]
 
 [[concept: machines or remote.app]]
 
