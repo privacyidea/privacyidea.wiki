@@ -59,3 +59,8 @@ or
 Then plot the graph
 
     validate[validate.success==0].groupby('user').size().plot(kind="bar")
+
+or by serial
+
+    validate[validate.success==0].groupby('serial').size().plot(kind="bar")
+
