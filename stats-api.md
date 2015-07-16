@@ -12,4 +12,9 @@
 
 ### Where should the statistics code be located?
 
-we could put the code into the audit module.
+we could put the code into the audit module or keep the statistics logic separated from the audit code.
+I prefer the later.
+
+In the later case, the statistics module would have to fetch all data via the audit lib api like using ``Audit::search_query``. Unfortunately at the moment search_query does only return paged results and not results "for the last week".
+So search_query needs to be extended, that a query can return a time frame.
+
