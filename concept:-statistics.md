@@ -26,3 +26,5 @@ There should be a way to define such *statistic use cases*. May also by using a 
 ## Technical Thoughts
 
 [[ pandas ]]
+
+[[ stats-api ]]
