@@ -16,6 +16,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 # Concepts
 
+[[concept: fuzzy authentication]]
+
 [[concept: machines or remote.app]]
 
 [[concept: certificates]]
