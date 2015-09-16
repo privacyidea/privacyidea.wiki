@@ -16,6 +16,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 # Concepts
 
+[[concept: high availability]]
+
 [[concept: fuzzy authentication]]
 
 [[concept: machines or remote.app]]
