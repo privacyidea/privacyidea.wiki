@@ -1,5 +1,5 @@
 OK, there is this old concept of high availability that relies on the database doing all the job.
-http://privacyidea.readthedocs.org/en/latest/faq/ha-setups.html?highlight=high%20available
+http://privacyidea.readthedocs.org/en/latest/faq/ha-setups.html
 
 This is some low hanging fruit and works for MySQL master-master replication. But if you are running PostgreSQL or maybe sqlite, you have a kind of problem.
 
@@ -28,4 +28,10 @@ When is a synchronization necessary?
 4. Audit
 
 
+## Authentication
 
+- get a list of tokens to validate
+- lock tokens on other partners
+- validate
+- distribute result
+- unlock tokens
