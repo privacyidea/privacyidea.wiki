@@ -35,3 +35,7 @@ When is a synchronization necessary?
 - validate
 - distribute result
 - unlock tokens
+
+# Sync Channel
+
+We might use the existing REST API via HTTP/S and add an additional Endpoint */ha* where the machines authenticate with public key crypto and also sign the messages.
