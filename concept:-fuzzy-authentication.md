@@ -23,3 +23,4 @@ a maximum of 10 failed authentications per 24h.
 
 To do this, we could grab the information from the audit-log and search for failed auth events of the user and successful auth events.
 
+Again - we could implement this as decorators to modify the authentication behavious.
