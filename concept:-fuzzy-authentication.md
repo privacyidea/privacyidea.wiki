@@ -10,3 +10,16 @@ It could learn authentication behaviour and
 
 * trigger an alarm if threshold_A is exceeded
 * deny acces if threshold_B is exceeded
+
+## simple limits
+
+We could start with simple limits:
+
+  max_auth_success=1/5m
+  max_auth_fail=10/24h
+
+maximum of 1 successfuly authentication per 5 minutes and
+a maximum of 10 failed authentications per 24h.
+
+To do this, we could grab the information from the audit-log and search for failed auth events of the user and successful auth events.
+
