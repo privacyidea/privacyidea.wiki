@@ -15,8 +15,8 @@ It could learn authentication behaviour and
 
 We could start with simple limits:
 
-  max_auth_success=1/5m
-  max_auth_fail=10/24h
+* max_auth_success=1/5m
+* max_auth_fail=10/24h
 
 maximum of 1 successfuly authentication per 5 minutes and
 a maximum of 10 failed authentications per 24h.
