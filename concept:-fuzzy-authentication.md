@@ -22,5 +22,6 @@ maximum of 1 successfuly authentication per 5 minutes and
 a maximum of 10 failed authentications per 24h.
 
 To do this, we could grab the information from the audit-log and search for failed auth events of the user and successful auth events.
+This would be policies in the scope "authorization" - since these evaluations occur after a user was authenticated (i.e. if the user enters a valid OTP-value, but fails due to max_auth_success, the OTP-value must not be usable anymore).
 
 Again - we could implement this as decorators to modify the authentication behavious.
