@@ -25,3 +25,8 @@ To do this, we could grab the information from the audit-log and search for fail
 This would be policies in the scope "authorization" - since these evaluations occur after a user was authenticated (i.e. if the user enters a valid OTP-value, but fails due to max_auth_success, the OTP-value must not be usable anymore).
 
 Again - we could implement this as decorators to modify the authentication behavious.
+
+### failcounter
+
+If auth_max_fail is reached, the original failcounter is increased. 
+If the is no auth_max_fail policy, the failcounter is increased immediately.
