@@ -28,5 +28,8 @@ Again - we could implement this as decorators to modify the authentication behav
 
 ### failcounter
 
-If auth_max_fail is reached, the original failcounter is increased. 
-If the is no auth_max_fail policy, the failcounter is increased immediately.
+If auth_max_fail is reached, an authentication (even a successful) is not allowed anymore.
+
+If an auth_max_fail policy is defined, maybe the original failcounter should not be used. It might be increased and resetted but it should not be checked.
+
+Thus - if you disable the auth_max_fail policy again - you can go on with the existing failcounter values.
