@@ -7,6 +7,7 @@ Putting this into a policy we can also send the notification
 
 * for some realms/users and not for others
 * only if certain administrators perform actions (i.e. do not sent a notification if the superuser acts)
+* only send notification for very special users like administrators or CEOs.
 
 **scope**: notification
 
@@ -19,6 +20,20 @@ Token Management Events
 -----------------------
 
 see api/token.py
+
+* init
+* assign
+* unassign
+* set
+* setpin
+* copy_user
+* copy_pin
+* lost
+* reset 
+* resync
+* revoke
+
+Somehow we should mark the functions as notifyable, so that we can simple use this notifyable list in lib/policy.py.
 
 Authentication Events
 ---------------------
