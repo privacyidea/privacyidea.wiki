@@ -10,3 +10,27 @@ Putting this into a policy we can also send the notification
 
 **scope**: notification
 
+**actions**: mailconfig: -> select a central mail configuration
+
+Notifications in case of Events
+===============================
+
+Token Management Events
+-----------------------
+
+see api/token.py
+
+Authentication Events
+---------------------
+
+Send notification to the user, if an authentication was not successful.
+
+**action**: auth_fail
+
+
+CC of notifications
+===================
+Certain notifications might be interesting to system administrators like notification in case of failed logins.
+
+**action**: cc=administrator@example.com
+
