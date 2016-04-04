@@ -16,6 +16,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 # Concepts
 
+[[concept: notifications]]
+
 [[concept: high availability]]
 
 [[concept: fuzzy authentication]]
