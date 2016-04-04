@@ -33,7 +33,11 @@ see api/token.py
 * resync
 * revoke
 
-Somehow we should mark the functions as notifyable, so that we can simple use this notifyable list in lib/policy.py.
+Somehow we should mark the functions as notifyable, so that we can simple use this notifyable list in lib/policy.py. If the policy actions are the same as the function names, we could put the logic into the before-function.
+
+In **before_request()** we have the **request.entpoint** that contains a value like **token_blueprint.list_api**, where **list_api** is the function name.
+
+**Problem** Some functions like unassign to not use the username in the call, but only the serial number, so we would have to get the username/email from the assignment.
 
 Authentication Events
 ---------------------
