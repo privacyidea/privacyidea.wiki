@@ -1,12 +1,12 @@
 The user can be notified if anything happens to
 
-  * his tokens
-  * his account
+* his tokens
+* his account
 
 Putting this into a policy we can also send the notification
 
-  * for some realms/users and not for others
-  * only if certain administrators perform actions (i.e. do not sent a notification if the superuser acts)
+* for some realms/users and not for others
+* only if certain administrators perform actions (i.e. do not sent a notification if the superuser acts)
 
 **scope**: notification
 
@@ -27,6 +27,9 @@ Send notification to the user, if an authentication was not successful.
 
 **action**: auth_fail
 
+**action**: auth_success
+
+.. note:: even auth_success might be interesting to see if an attacker successfully authenticated.
 
 CC of notifications
 ===================
