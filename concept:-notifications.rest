@@ -56,3 +56,40 @@ Certain notifications might be interesting to system administrators like notific
 
 **action**: cc=administrator@example.com
 
+Generic notification
+====================
+Instead of doing notification only for users and user events we could also do a more generic notification.
+
+* notify administrator in certain events:
+  * audit entries
+  * error logs (we can handles this via the logging module)
+  * failed logins
+  * password resets
+  * database issues
+* notify help desk in case of
+   * password problems, password reset (in this case, probably the helpdesk will get a call soon)
+   * failed logins
+   * token assignment by the user
+* notify user of
+   * any actions on his tokens
+
+We then could have 
+
+* a list of many events 
+* and choose, whom to notify,
+* under which condition 
+* in which way.
+
+Possible **recipients** could be:
+
+* admin
+* helpdesk
+* user
+
+Possible **conditions** could be dependent on the event.
+
+Possible ways could be
+
+* email
+* sms
+* internal inbox ;-)
