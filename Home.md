@@ -17,6 +17,7 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 # Concepts
 
 [[concept: notifications]]
+[[concept: event handling]]
 
 [[concept: high availability]]
 
