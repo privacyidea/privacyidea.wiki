@@ -1,3 +1,7 @@
+**The notifications should be part of a more common event handling**
+see [[concept: event handling]]
+
+
 The user can be notified if anything happens to
 
 * his tokens
