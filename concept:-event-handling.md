@@ -49,7 +49,7 @@ If an action a token is performed, the owner of the token can be notified.
 
 (see #391)
 
-If some event happens (e.g. user successfully authenticates against the userstore), a token can be automatically enrolled.
+If some event happens (e.g. user successfully authenticates against the userstore on webgui), a token can be automatically enrolled.
 If some certain event is happening, a token action like:
 
  * delete
