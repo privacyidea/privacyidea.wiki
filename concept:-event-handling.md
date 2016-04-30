@@ -3,11 +3,11 @@
 We can define event handling rules.
 An event handling rule consists of
 
-* event (what happens during the HTTP Request)
+* **event** (what happens during the HTTP Request)
   (type: dropdown/list)
-* event dependent condition
+* event dependent **condition**
   (type: probably string/free text)
-* action (what needs to happen in case of the event)
+* **action** (what needs to happen in case of the event)
   - notify via email
   - notify via SMS
   - block
@@ -39,12 +39,21 @@ Paramter1 and Parameter2 could be lists, i.e. references to parameter tables. Th
   
 # Use Cases
 
-|  Event | Token Action   | Reference|
-|---|---|---|---|---|
-| User **without token** successfully authenticates against the userstore | autoenroll  | see #391 |
-| Failed token authentication (based on a policy)  |  delete, block, reset token, notify user |   |
-| New token assigned to user  | notify user | see #360 (user notify)  |  |
-| Token reseted or blocked | notify user | |
+Each *Event* is a certain location in the code. The *Condition* is the required state for the *action* to be called/performed.
+
+* Event: User has logged in to UI
+* Condition: User has no token
+* Action: Autoenroll a token
+* See: #391
+
+* Event: Authentication
+* Condition: Authentication failed && user is in importand group/realm
+* Action: notify administrator
+
+* Event: Token event like Assign to user, reset/set PIN...
+* Condition: This action was not performed by user but by administrator
+* Action: notify user
+* See: #360
 
 User notification could be done via a configured service, like SMTP server or SMS (currently missing as service?), using avaiable information from userstore (email, mobile number).
 
