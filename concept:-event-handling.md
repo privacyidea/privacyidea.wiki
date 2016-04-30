@@ -22,7 +22,7 @@ An event handling rule consists of
   *this way we only have to change two entries when reordering one entry*
 * **event** (varchar)
 * **condition** (varchar)
-  *I might not make much sense to allow an extra list of conditions, we would have to concatenate this list*
+  *It might not make much sense to allow an extra list of conditions, we would have to concatenate this list*
 * **action** (varchar) 
   *The action would also specify some kind of module like "notification" which could contain notification
   via email or sms*
