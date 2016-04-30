@@ -39,22 +39,13 @@ Paramter1 and Parameter2 could be lists, i.e. references to parameter tables. Th
   
 # Use Cases
 
-## Notification
+|  Event | Token Action   | Reference|
+|---|---|---|---|---|
+| User **without token** successfully authenticates against the userstore | autoenroll  | see #391 |
+| Failed token authentication (based on a policy)  |  delete, block, reset token, notify user |   |
+| New token assigned to user  | notify user | see #360 (user notify)  |  |
+| Token reseted or blocked | notify user | |
 
-(see #360)
+User notification could be done via a configured service, like SMTP server or SMS (currently missing as service?), using avaiable information from userstore (email, mobile number).
 
-If an action a token is performed, the owner of the token can be notified.
 
-## Autoenrollment / Token action
-
-(see #391)
-
-If some event happens (e.g. user **without token** successfully authenticates against the userstore via webgui), a token can be automatically enrolled.
-If some certain event is happening, a token action like:
-
- * delete
- * block
- * reset
- * autoenroll
-
-can be triggered.
