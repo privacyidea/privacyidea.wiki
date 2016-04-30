@@ -37,4 +37,24 @@ An event handliung rule consists of
 
 Paramter1 and Parameter2 could be lists, i.e. references to parameter tables. This needs to be clarified.
   
+# Use Cases
 
+## Notification
+
+(see #360)
+
+If an action a token is performed, the owner of the token can be notified.
+
+## Autoenrollment / Token action
+
+(see #391)
+
+If some event happens, a token can be automatically enrolled.
+If some certain event is happening, a token action like:
+
+ * delete
+ * block
+ * reset
+ * autoenroll
+
+can be triggered.
