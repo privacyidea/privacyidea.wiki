@@ -63,4 +63,24 @@ Each *Event* is a certain location in the code. The *Condition* is the required 
 
 User notification could be done via a configured service, like SMTP server or SMS (currently missing as service?), using avaiable information from userstore (email, mobile number).
 
+# Implementation
 
+Take a look at the python blinker module: https://pythonhosted.org/blinker/
+
+In fact this does not need real events, that trigger some slots.
+
+This event implementation probably can be rather similar to the PolicyObject implementation. But: The *condition* and the *action* need be be flexible. In this way the privacyIDEA policies might be seen as a certain form of event handling with fixed condition and action.
+
+We could have a **decoratpr** **@event("name", g or request)**. Such a decorator should be available to run *before* and *after* a request - just like *prepolicy* and *postpolicy*.
+
+**g** or **request** contain the *state* to be used for the condition.
+
+Within the **event**-decorater additional modules get loaded depending on the *"name"*. Or better: All available modules are loaded an each module defines which *"name"*-event it can handle. This module gets registered for this *"name"*-event. This way there can be several handling-modules for one event or one handling-module can handle more than one event.
+
+## how can we define consistent "name"-events?
+
+The "name"s in the events should not be defined and two different locations. So is it possible to somehow either gather all names from
+
+    @event("name", request)
+
+from the code? Or create a list of the "name"s in all modules. Then we could at least check, if a not registeres "name" is used in the event-decorator.
