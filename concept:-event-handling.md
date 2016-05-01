@@ -75,7 +75,11 @@ We could have a **decoratpr** **@event("name", g or request)**. Such a decorator
 
 **g** or **request** contain the *state* to be used for the condition.
 
-Within the **event**-decorater additional modules get loaded depending on the *"name"*. Or better: All available modules are loaded an each module defines which *"name"*-event it can handle. This module gets registered for this *"name"*-event. This way there can be several handling-modules for one event or one handling-module can handle more than one event.
+Within the **event**-decorater additional modules get loaded depending on the *"name"*. Or better: All available modules are loaded an each module defines which *"name"*-event it can handle. This module gets registered for this *"name"*-event. This way there can be several handling-modules for one event or one handling-module can handle more than one event. 
+
+With registering the "name"-events we also know the available conditions.
+
+A handling-module could also register its provided actions.
 
 ## how can we define consistent "name"-events?
 
