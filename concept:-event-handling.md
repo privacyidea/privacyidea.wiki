@@ -49,6 +49,10 @@ Each *Event* is a certain location in the code. The *Condition* is the required 
 * Condition: Authentication failed && user is in importand group/realm
 * Action: notify administrator
 
+## PIN Handling
+
+If a token is enrolled, actions can be taken with the PIN
+
 ## User monitors his tokens
 
 * Event: Token event like Assign to user, reset/set PIN...
