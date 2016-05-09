@@ -86,4 +86,16 @@ The "name"s in the events should not be defined and two different locations. So 
 
     @event("name", request)
 
-from the code? Or create a list of the "name"s in all modules. Then we could at least check, if a not registeres "name" is used in the event-decorator.
+from the code? Yes it is. The list AVAILABLE_EVENTS is a filled in the Module **event**.
+
+# Pre and Post actions
+
+We should have Pre- and Post-Actions, that are performed before the original event and after it.
+
+A)
+
+Pre and Post could be defined by the handler module itself (an action would always have a defined position) or
+
+B)
+
+An action from a handler module could be either put in pre or post position. Then we would have to extend the database model.
