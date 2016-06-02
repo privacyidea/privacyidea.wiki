@@ -16,7 +16,10 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 # Concepts
 
+[[concept: smsgateway]]
+
 [[concept: notifications]]
+
 [[concept: event handling]]
 
 [[concept: high availability]]
