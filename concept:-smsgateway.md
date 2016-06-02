@@ -14,6 +14,7 @@ There are certain config parameters, that are needed for each SMS provider like.
 > *delivery* token, a *side channel* token or a *two way* token. THis can be used with pushover and with any 
 > other API. Independent what is happening. 
 > Later we could drop the SMS token type, since it is obsolete...
+> The delivery token can also be used for the emails
 
 # SMS Provider API
 
@@ -23,10 +24,12 @@ An SMS provider needs a method to return
 * allowed values for the keys (see HTTP_METHOD = [POST|GET])
 * indicate if a key is required
 * if individual parameters are allowed. 
+* it should return a description.
+* it should return which user attribute is needed by the token (mobile number, email address...)
 
 Then the UI can be constructed based on these values.
 
-## HTTP Provider
+## SMS via HTTP
 
 Keys:
 
@@ -46,7 +49,7 @@ Instead of using SMS_TEXT_KEY, SMS_PHONENUMBER_KEY and we should use tags to be 
 
 A SMS Gateway definition fills the above keys and a list of parameters with its either static values or the tags.
 
-## Sipgate
+## SMS via Sipgate
 
 Keys:
 
@@ -55,7 +58,7 @@ Keys:
 
 No parameters.
 
-## SMTP
+## SMS via SMTP
 
 Keys:
 
@@ -67,3 +70,13 @@ Keys:
 No Parameters.
 
 You can use the tags {phone}, {otp} and {user}.
+
+## Email via SMTP
+
+This is the old email token.
+
+Keys:
+
+* SMTPIDENTIFIER (required)
+* SUBJECT
+* BODY
