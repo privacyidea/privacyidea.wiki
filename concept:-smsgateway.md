@@ -35,9 +35,9 @@ Keys:
 Then there are additional parameters, which are different for any HTTP gateway. 
 Instead of using SMS_TEXT_KEY, SMS_PHONENUMBER_KEY and we should use tags to be used in parameters like:
 
-* &lt;otp>
-* &lt;phone>
-* &lt;user>
+* {otp}
+* {phone}
+* {user}
 
 A SMS Gateway definition fills the above keys and a list of parameters with its either static values or the tags.
 
@@ -61,4 +61,4 @@ Keys:
 
 No Parameters.
 
-You can use the tags &lt;phone>, &lt;otp> and &lt;user>.
+You can use the tags {phone}, {otp} and {user}.
