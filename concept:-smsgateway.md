@@ -10,6 +10,11 @@ Each SMS Gateway module should state, which configuration parameter it needs.
 There are certain config parameters, that are needed for each SMS provider like...
 ...no, there are not. This could only be the timeout. But even this would not be necessary.
 
+> We should implement this as a new token type. Since this token type is more generic. It is a 
+> *delivery* token, a *side channel* token or a *two way* token. THis can be used with pushover and with any 
+> other API. Independent what is happening. 
+> Later we could drop the SMS token type, since it is obsolete...
+
 # SMS Provider API
 
 An SMS provider needs a method to return
