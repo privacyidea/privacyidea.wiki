@@ -16,7 +16,9 @@ There are certain config parameters, that are needed for each SMS provider like.
 > Later we could drop the SMS token type, since it is obsolete...
 > The delivery token can also be used for the emails
 
-# SMS Provider API
+Tokens then can use a Delivery Gateway definition.
+
+# Delivery Gateway Module API
 
 An SMS provider needs a method to return
 
