@@ -87,9 +87,10 @@ Keys:
 
 A delivery gateway definition needs to store
 
-1. the used module 
-2. the keys and their values
-3. the parameters and their values.
+1. the name of the sms provider definition
+2. the used module 
+3. the keys and their values
+4. the parameters and their values.
 
 > Can we put keys and parameters in one database table? Can the module then deduce which of these values is a 
 > key and which is a parameter or do we need two tables?
