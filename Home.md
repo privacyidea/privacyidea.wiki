@@ -16,6 +16,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 # Concepts
 
+[[concept: SmartphoneApp]]
+
 [[concept: smsgateway]]
 
 [[concept: notifications]]
