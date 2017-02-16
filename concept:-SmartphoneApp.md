@@ -1,3 +1,5 @@
+For comments please use the issue https://github.com/privacyidea/privacyidea/issues/627
+
 # Overall Requirements of the privacyIDEA Smartphone App
 
 * The Smartphone App should be compatible to HOTP/TOTP.
