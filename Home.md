@@ -14,6 +14,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 [[WebUI Tests]]
 
+[[LDAP Performance Test]]
+
 # Concepts
 
 [[concept: SmartphoneApp]]
