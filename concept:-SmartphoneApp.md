@@ -75,4 +75,25 @@ single TOTP-only token.
 
 # Specification
 
+## Avoiding Token Copies
+
+We want to make it impossible to copy tokens, but we can differentiate between two kinds of token copies:
+
+ * *authorized* token copies: The user themselves creates a copy of the token, e.g. to have a backup. However, the token administrator wants to prevent users from creating personal token copies. Assuming that the user has total control over the smartphone, authorized copies will always be possible, but copying should be as hard as possible.
+ * *unauthorized* token copies: An adversary scans the QR code and creates their own copy of the token without the user's knowledge. We assume that the user's smartphone is not compromised.
+
+There are several implementation approaches:
+
+ 1) The QR code contains the *encrypted* token secret. The user needs to enter a passphrase which must be transmitted via an additional channel. This approach does not require network communication between privacyIDEA and the app. However, it does not protect against authorized token copies, as the user can use the QR code and the passphrase to copy the token. It protects against unauthorized copies only if the channels are strictly separated (e.g. it does not help if the passphrase is displayed right next to the QR code) and if the passphrase is strong enough to make offline attacks against the encrypted secret infeasible.
+ 2) The QR code contains no secret, the smartphone generates the complete secret and sends it to privacyIDEA. This requires network (HTTPS) communication between the app and privacyIDEA. Also, privacyIDEA then completely gives away control over the key generation process, which may be a bad idea, as we probably cannot be sure about the quality of the smartphone's random number generator. However, this approach mitigates unauthorized token copies pretty effectively (if the HTTPS connection to privacyIDEA works properly). Additionally, authorized token copies are not so easy, yet of course still possible (they could, e.g., MITM themselves and sniff the HTTPS traffic or access the smartphone's storage to find out the secret), but significantly harder than just keeping the QR code.
+    
+    In theory, we could even do without the HTTPS communication, as the user could enter the secret into privacyIDEA by hand. However, this would be cumbersome due to the secret's size, and would again enable authorized copies.
+ 3) The QR code contains part of the secret, the smartphone generates the rest of the secret and sends it to privacyIDEA. Again, this requires HTTPS connectivity between app and privacyIDEA, but it has multiple advantages:
+    
+    * privacyIDEA still controls part of the key generation process, so a bad random number generator on the smartphone can be mitigated to some extent.
+    * Authorized copies are hard, as the user would need to extract the smartphone-generated part of the secret.
+    * Unauthorized copies are hard, assuming that the smartphone-generated part of the secret is big enough to make offline attacks infeasible.
+    * We could again operate even without network connectivity. Clearly, this would again make authorized copies easier, but the rollout would be less cumbersome than with approach (2) as the user does not need to enter the complete secret, but only the smartphone-generated part.
+
+
 **TODO** Some more details... here...
