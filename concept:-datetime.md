@@ -19,6 +19,8 @@ The user/helpdesk user can enter the following values and privacyIDEA will expan
  * **2017-04-26T10:30** -> 2017-04-26T10:30+0000
  * **2017-04-26** -> 2017-04-26T12:00+0000
 
+The web UI / REST docu will get a note about the accepted formats.
+
 # Note
 
 If no time is given, the decision to expand to which time is not an easy one. It might make sense to 
