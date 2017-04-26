@@ -18,6 +18,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 # Concepts
 
+[[concept: datetime]]
+
 [[concept: SmartphoneApp]]
 
 [[concept: smsgateway]]
