@@ -108,3 +108,67 @@ Approach (3) from above requires a scheme to generate one part of the token secr
     Both PBKDF2 and HKDF allow to specify an output length, i.e. the size of the token secret.
 
 **TODO** Some more details... here...
+
+# API considerations
+
+Independent on how the symmetric key will be generated from the smartphone compoanent and the privacyIDEA component, we can already take a look at the API.
+
+We simply assume, that there is a key generation function:
+
+    key = generate_sym_key( phone_component, PI_component, some_options)
+
+The ``PI_component`` would be sent in the first enrollment request from privacyIDEA to the user, who e.g. could scan a QR code.
+
+The ``phone_compnent`` would be sent in the second enrollment request from the phone or the user to privacyIDEA.
+
+## Enrollment Step 1
+
+**Request**:
+
+    POST /token/init
+    type=...
+    genkey=1
+    [2step=1]
+
+Usually the tokentype ``type`` would define, that this is a two step enrollment or we could add a parameter ``2step=1`` to indicate this.
+In case we have a normal TOTP Smartphone token, we might want to avoid another tokentype... ...maybe. As everything else behaves just the same.
+
+A tokenclass may contain an inditcator, that this token can be enrolled in two steps. (similar to self.mode)
+
+* Internally the token field ``rollout_state`` would be set to a certain value, indicating that the token is not completely enrolled, yet.
+* The token could also be set to ``disabled``.
+* The ``PH_component`` would be generated and be sent back in the response.
+
+**Response**:
+
+The ``detail`` section of the response would contain the ``PI_component``.
+If the PI_component is contained in the "otpkey", we probably need an indicator to indicate, that the token is not enrolled, yet.
+
+## Enrollment Step 2
+
+The smartphone/token now would generate ``smartphone_component``.
+Let us assume, it displays the component for user input/interaction.
+
+..note:: 
+  Then privacyIDEA needs to show a second dialog, where the user can enter the smartphone component.
+
+Then the second request would be sent to privacyIDEA:
+
+    POST /token/init
+    serial=...
+    otpkey=...
+
+This request needs to pass the serial number of the token. privacyIDEA can look up the token.
+It also can check if the token is in the correct *enrollment state*.
+
+If so, privacyIDEA can run the pluggable function:
+
+   generate_sym_key(PI_component, smartphone_component)
+
+with ``PI_component`` generated during the first request and ``smartphone_component`` sent in the second request. 
+
+* The generated key will be written as otp key to the database
+* the token will be activated
+* the enrollment state will be deleted.
+
+=> Token can be used.
