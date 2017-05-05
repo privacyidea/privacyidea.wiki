@@ -172,3 +172,7 @@ with ``PI_component`` generated during the first request and ``smartphone_compon
 * the enrollment state will be deleted.
 
 => Token can be used.
+
+### Key generation
+
+Each token class could define its own method ``generate_sym_key``.
