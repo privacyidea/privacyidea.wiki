@@ -109,7 +109,7 @@ Approach (3) from above requires a scheme to generate one part of the token secr
 
 **TODO** Some more details... here...
 
-# API considerations
+# API specification
 
 Independent on how the symmetric key will be generated from the smartphone compoanent and the privacyIDEA component, we can already take a look at the API.
 
