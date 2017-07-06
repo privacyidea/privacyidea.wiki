@@ -107,7 +107,23 @@ Approach (3) from above requires a scheme to generate one part of the token secr
     These typically take a password/key material and a salt. We could, for example, generate the password on the server and the salt in the app, then use a KDF to derive the token secret on both sides.
     Both PBKDF2 and HKDF allow to specify an output length, i.e. the size of the token secret.
 
-**TODO** Some more details... here...
+
+### Example implementation
+At the moment the default key generation function works like described in 1).
+If the client sends a hex string as client component, the client component will just replace the last part
+of the OTP key. 
+
+E.g. the server generates the hex string:
+
+     "3132333435363738393031323334353637383930"
+
+The client/app will generate:
+
+     "AABBCCDDEE"
+
+So the overall key will combine to:
+
+      "313233343536373839303132333435AABBCCDDEE"
 
 # API specification
 
