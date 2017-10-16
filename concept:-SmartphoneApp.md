@@ -196,24 +196,28 @@ Each token class could define its own method ``generate_sym_key``.
 ## Secret Generation using PBKDF2
 
 Quoting [RFC2898](https://www.ietf.org/rfc/rfc2898.txt):
-> PBKDF2 (P, S, c, dkLen)
->
->   Options:        PRF        underlying pseudorandom function (hLen
->                              denotes the length in octets of the
->                              pseudorandom function output)
->
->   Input:          P          password, an octet string
->                   S          salt, an octet string
->                   c          iteration count, a positive integer
->                   dkLen      intended length in octets of the derived
->                              key, a positive integer, at most
->                              (2^32 - 1) * hLen
->
->   Output:         DK         derived key, a dkLen-octet string
+
+<pre>
+PBKDF2 (P, S, c, dkLen)
+
+   Options:        PRF        underlying pseudorandom function (hLen
+                              denotes the length in octets of the
+                              pseudorandom function output)
+
+   Input:          P          password, an octet string
+                   S          salt, an octet string
+                   c          iteration count, a positive integer
+                   dkLen      intended length in octets of the derived
+                              key, a positive integer, at most
+                              (2^32 - 1) * hLen
+
+   Output:         DK         derived key, a dkLen-octet string
+</pre>
 
 We choose the options as follows:
 
 * *PRF*: HMAC-SHA1 (TODO: or HMAC-SHA512?)
 * *P*: the server component of the secret (TODO: size?)
+* *c*: TODO: probably a lot more than 1000? 10000?
 * *S*: the smartphone component of the secret (TODO: size?)
 * *dkLen*: the size of the composite secret (TODO: size?)
