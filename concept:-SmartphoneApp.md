@@ -216,8 +216,8 @@ PBKDF2 (P, S, c, dkLen)
 
 We choose the options as follows:
 
-* *PRF*: HMAC-SHA1 (TODO: or HMAC-SHA512?)
-* *P*: the server component of the secret (TODO: size?)
-* *c*: TODO: probably a lot more than 1000? 10000?
-* *S*: the smartphone component of the secret (TODO: size?)
-* *dkLen*: the size of the composite secret (TODO: size?)
+* *PRF*: HMAC-SHA512 (fixed)
+* *P*: the server component of the secret. default length: 20 bytes
+* *c*: given via URL, at least 10000
+* *S*: the smartphone component of the secret. length given via URL, at least 10 bytes?
+* *dkLen*: the size of the composite secret. given via URL, at least 20 bytes?
