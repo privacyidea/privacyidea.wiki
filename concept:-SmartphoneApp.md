@@ -218,6 +218,14 @@ We choose the options as follows:
 
 * *PRF*: HMAC-SHA512 (fixed)
 * *P*: the server component of the secret. default length: 20 bytes
-* *c*: given via URL, at least 10000
+* *c*: given via URL, at least 10000 ([see here](https://cryptosense.com/parameter-choice-for-pbkdf2/))
 * *S*: the smartphone component of the secret. length given via URL, at least 10 bytes?
 * *dkLen*: the size of the composite secret. given via URL, at least 20 bytes?
+
+Some ideas for transmitting these parameters via the otpauth URL:
+
+* *2step=1* to enable 2step enrollment (we can also use this for versioning later?)
+* the server component is the secret transmitted according to the [google authenticator key uri format](https://github.com/google/google-authenticator/wiki/Key-Uri-Format#secret)
+* *2stepc=10000*?
+* *2stepclientlength=10*
+* *2stepoutlength=20*
