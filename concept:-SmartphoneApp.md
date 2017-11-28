@@ -195,37 +195,4 @@ Each token class could define its own method ``generate_sym_key``.
 
 ## Secret Generation using PBKDF2
 
-Quoting [RFC2898](https://www.ietf.org/rfc/rfc2898.txt):
-
-<pre>
-PBKDF2 (P, S, c, dkLen)
-
-   Options:        PRF        underlying pseudorandom function (hLen
-                              denotes the length in octets of the
-                              pseudorandom function output)
-
-   Input:          P          password, an octet string
-                   S          salt, an octet string
-                   c          iteration count, a positive integer
-                   dkLen      intended length in octets of the derived
-                              key, a positive integer, at most
-                              (2^32 - 1) * hLen
-
-   Output:         DK         derived key, a dkLen-octet string
-</pre>
-
-We choose the options as follows:
-
-* *PRF*: HMAC-SHA512 (fixed)
-* *P*: the server component of the secret. default length: 20 bytes
-* *c*: given via URL, at least 10000 ([see here](https://cryptosense.com/parameter-choice-for-pbkdf2/))
-* *S*: the smartphone component of the secret. length given via URL, at least 10 bytes?
-* *dkLen*: the size of the composite secret. given via URL, at least 20 bytes?
-
-Some ideas for transmitting these parameters via the otpauth URL:
-
-* *2step=1* to enable 2step enrollment (we can also use this for versioning later?)
-* the server component is the secret transmitted according to the [google authenticator key uri format](https://github.com/google/google-authenticator/wiki/Key-Uri-Format#secret)
-* *2stepc=10000*?
-* *2stepclientlength=10*
-* *2stepoutlength=20*
+see privacyIDEA documentation on 2step enrollment
