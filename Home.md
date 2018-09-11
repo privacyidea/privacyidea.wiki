@@ -14,6 +14,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 [[WebUI Tests]]
 
+[[Performance Tests]]
+
 [[LDAP Performance Test]]
 
 # Concepts
