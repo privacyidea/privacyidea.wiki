@@ -19,7 +19,7 @@ difficult...
 * [`smpplib`](https://pypi.org/project/smpplib/): does not work with python3 (and wasn't updated since 2010)
   * possible alternatives:
     * [`python-smpp`](https://pypi.org/project/python-smpp/)
-    * [`smpplib2`](https://pypi.org/project/smpplib2/)
+    * [`smpplib2`](https://pypi.org/project/smpplib2/) (seems to be the easiest choice)
     * [`python3-smpplib`](https://pypi.org/project/python3-smpplib/)
 
 ## roadmap
