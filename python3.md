@@ -21,6 +21,7 @@ difficult...
     * [`python-smpp`](https://pypi.org/project/python-smpp/)
     * [`smpplib2`](https://pypi.org/project/smpplib2/) (seems to be the easiest choice)
     * [`python3-smpplib`](https://pypi.org/project/python3-smpplib/)
+    * [`github: python-smpplib`](https://github.com/podshumok/python-smpplib) (still under development, unfortunately not in `pypi`)
 
 ## roadmap
 1. update test code for python 3 but keep it working with python 2
