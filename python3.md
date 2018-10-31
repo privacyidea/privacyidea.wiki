@@ -16,6 +16,7 @@ difficult...
 * i don't think we need `from __future__ import absolute_import` in every file (or not at all). There is some debate about it on [stackoverflow](https://stackoverflow.com/questions/33743880/what-does-from-future-import-absolute-import-actually-do).
 
 ### packages for python3
+* [`ConfigParser`](https://python-future.org/compatible_idioms.html#configparser): renamed/packaged as `configparser` (`from configparser import ConfigParser`)
 * [`smpplib`](https://pypi.org/project/smpplib/): does not work with python3 (and wasn't updated since 2010)
   * possible alternatives:
     * [`python-smpp`](https://pypi.org/project/python-smpp/)
