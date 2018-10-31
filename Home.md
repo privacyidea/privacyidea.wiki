@@ -9,7 +9,7 @@ If you are looking for other information, please go here:
 
 # Development
 
-[[Python3]] migration
+[[Python3 migration| Python3]]
 
 # Tests
 
