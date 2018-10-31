@@ -7,6 +7,10 @@ If you are looking for other information, please go here:
 
 [Documentation](http://privacyidea.readthedocs.org)
 
+# Development
+
+[[Python3]] migration
+
 # Tests
 
 Testing of the Database Layer, the Libraries and the REST API happens here:
