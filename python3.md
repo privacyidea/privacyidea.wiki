@@ -29,9 +29,10 @@ difficult...
    * remove all print statements (we avoid the `from __future__ import print_function` and it should not be in the tests anyway.
 2. update all relative imports
 3. update all imports (`urlencode`, `quote`)
-4. update unicode conversion (`unicode()` -> `six.text_type()`)
-5. fix all usages of `str()` and string literals without explicit type (`b'Hallo'`, `u'Hallo'`)
-5. update dictionary access/iteration (`for k, v in six.iteritems(ui)`, `if key in ui`)
+4. fix dictionary access (list, iterator)
+5. update unicode conversion (`unicode()` -> `six.text_type()`)
+6. fix all usages of `str()` and string literals without explicit type (`b'Hallo'`, `u'Hallo'`)
+7. update dictionary access/iteration (`for k, v in six.iteritems(ui)`, `if key in ui`)
 
 
 ## links
