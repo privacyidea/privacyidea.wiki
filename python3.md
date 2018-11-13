@@ -8,13 +8,14 @@ The automatic conversion scripts do work but they seem to add some redundant cod
 ### necessary changes
 * relative imports (`from . import base`)
 * literal values (`os.chmod(file, 0o0600)` instead of `os.chmod(file, 0600)`)
+* according to the [portingguide](https://portingguide.readthedocs.io/en/latest/dicts.html#changed-key-order), the order of dictionary items can not be guaranteed. Thus we need to fix the usage for signatures etc.
 
 ### unicode vs. byte-strings
 difficult...
 
 ### thoughts
 * i don't think we need `from __future__ import absolute_import` in every file (or not at all). There is some debate about it on [stackoverflow](https://stackoverflow.com/questions/33743880/what-does-from-future-import-absolute-import-actually-do).
-* according to [python-future.org](https://python-future.org) some idioms are inefficient or require extra memory on python 2 (especially working with dictionaries). We should test the impact somehow.
+* according to [python-future.org](https://python-future.org) some idioms are inefficient or require extra memory on Python 2 (especially working with dictionaries). Maybe we should test the impact somehow.
 
 ### packages for python3
 * [`ConfigParser`](https://python-future.org/compatible_idioms.html#configparser): renamed/packaged as `configparser` (`from configparser import ConfigParser`)
