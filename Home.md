@@ -26,7 +26,7 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 How do we ship privacyIDEA?
 
-* [[Python version Matrix|pythonVersion]]
+* [[Python Version Matrix]]
 
 # Concepts
 
