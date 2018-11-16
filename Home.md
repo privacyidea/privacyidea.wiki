@@ -22,6 +22,12 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 [[LDAP Performance Test]]
 
+# Deployment
+
+How do we ship privacyIDEA?
+
+* [[Python version Matrix|pythonVersion]]
+
 # Concepts
 
 [[concept: datetime]]
