@@ -11,7 +11,9 @@ The automatic conversion scripts do work but they seem to add some redundant cod
 * according to the [portingguide](https://portingguide.readthedocs.io/en/latest/dicts.html#changed-key-order), the order of dictionary items can not be guaranteed. Thus we need to fix the usage for signatures etc.
 
 ### unicode vs. byte-strings
-difficult...
+this is the most difficult part since we want to keep Python 2 compatibility.
+We have to explicitly state if we are using `byte` strings or `unicode` strings as much as possible.
+Also this requires a lot of `encode()`/`decode()` calls throughout the code.
 
 ### thoughts
 * i don't think we need `from __future__ import absolute_import` in every file (or not at all). There is some debate about it on [stackoverflow](https://stackoverflow.com/questions/33743880/what-does-from-future-import-absolute-import-actually-do).
@@ -28,13 +30,13 @@ difficult...
 
 ## roadmap
 1. update test code for python 3 but keep it working with python 2
-   * remove all print statements (we avoid the `from __future__ import print_function` and it should not be in the tests anyway.
-2. update all relative imports
-3. update all imports (`urlencode`, `quote`)
-4. fix dictionary access (list, iterator)
-5. update unicode conversion (`unicode()` -> `six.text_type()`)
-6. fix all usages of `str()` and string literals without explicit type (`b'Hallo'`, `u'Hallo'`)
-7. update dictionary access/iteration (`for k, v in six.iteritems(ui)`, `if key in ui`)
+   * remove all print statements (we avoid the `from __future__ import print_function` and it should not be in the tests anyway. (done in [e70d8f7](https://github.com/privacyidea/privacyidea/commit/e70d8f7edcd4da370aedf6d9871f4cf2053b7465))
+2. update all relative imports 
+3. update all imports (`urlencode`, `quote`) (done in [bdfd762](https://github.com/privacyidea/privacyidea/commit/bdfd76238e83ae03da45448eb684c4e0a08d4cee))
+4. fix dictionary access (list, iterator) (done in [033aaaf](https://github.com/privacyidea/privacyidea/commit/033aaafc33d7475f6f6a14ca5db7ed71430041f2))
+5. update dictionary access/iteration (`for k, v in six.iteritems(ui)`, `if key in ui`) (done in [033aaaf](https://github.com/privacyidea/privacyidea/commit/033aaafc33d7475f6f6a14ca5db7ed71430041f2))
+6. update unicode conversion (`unicode()` -> `six.text_type()`)
+7. fix all usages of `str()` and string literals without explicit type (`b'Hallo'`, `u'Hallo'`)
 
 
 ## links
