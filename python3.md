@@ -11,9 +11,7 @@ The automatic conversion scripts do work but they seem to add some redundant cod
 * according to the [portingguide](https://portingguide.readthedocs.io/en/latest/dicts.html#changed-key-order), the order of dictionary items can not be guaranteed. Thus we need to fix the usage for signatures etc.
 
 ### unicode vs. byte-strings
-this is the most difficult part since we want to keep Python 2 compatibility.
-We have to explicitly state if we are using `byte` strings or `unicode` strings as much as possible.
-Also this requires a lot of `encode()`/`decode()` calls throughout the code.
+Since this is the most difficult part, there is an extra [[page|Python3Unicode]]
 
 ### thoughts
 * i don't think we need `from __future__ import absolute_import` in every file (or not at all). There is some debate about it on [stackoverflow](https://stackoverflow.com/questions/33743880/what-does-from-future-import-absolute-import-actually-do).
