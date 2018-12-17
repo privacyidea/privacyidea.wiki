@@ -1,5 +1,7 @@
 For comments please use the issue https://github.com/privacyidea/privacyidea/issues/627
 
+For the push token specific part of the smartphone app see: [[concept: pushtoken]]
+
 # Overall Requirements of the privacyIDEA Smartphone App
 
 * The Smartphone App should be compatible to HOTP/TOTP.
