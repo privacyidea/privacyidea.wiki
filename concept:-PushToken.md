@@ -51,8 +51,21 @@ The response from the privacyIDEA to this enrollment URL call contains a **publi
 ## Authentication Endpoint for Smartphone
 
 The push token app sends the answer of the login request to this authentication endpoint.
+The Firebase push service would send to the smartphone:
 
-**TODO: think about if we can use /validate/check here. We proably could, if we send the transaction ID via the push message.**
+1. the transaction_id of this authentication event
+2. the serial number of the token
+3. A nonce issued by the privacyIDEA server
+4. signature
+
+The smartphone app can now send the signed nonce (signed with the smartphone priv key) to the privacyIDEA server:
+
+~~~~http
+POST https://privacyideaserver/validate/check
+     transaction_id=<transaction_id>
+     serial=<serial>
+     pass=<signed nonce>
+~~~~
 
 ## Polling Endpoint for Application
 
