@@ -52,6 +52,17 @@ The response from the privacyIDEA to this enrollment URL call contains a **publi
 
 The push token app sends the answer of the login request to this authentication endpoint.
 
+**TODO: think about if we can use /validate/check here. We proably could, if we send the transaction ID via the push message.**
+
 ## Polling Endpoint for Application
 
 The application, where the user logs in, uses this endpoint of privacyIDEA to check, if the user has confirmed the login on his smartphone.
+
+We can utilize the existing endpoint ``GET /token/challenges/`` which is an administrative endpoint.
+
+In the first authenticatoin step the application would memorize the transaction_id and then poll to
+
+~~~~http
+GET /token/challenges/
+    transaction_id=<transaction id from inital request>
+~~~~
