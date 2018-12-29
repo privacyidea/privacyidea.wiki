@@ -30,6 +30,8 @@ How do we ship privacyIDEA?
 
 # Concepts
 
+[[news]]
+
 [[concept: datetime]]
 
 [[concept: SmartphoneApp]]
