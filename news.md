@@ -1,4 +1,4 @@
-This relates to [#1352](https://github.com/privacyidea/privacyidea/issues/1352) but can also relate to #614 and #661.
+This relates to [#1352](https://github.com/privacyidea/privacyidea/issues/1352) but can also relate to [#614](https://github.com/privacyidea/privacyidea/issues/614) and [#661](https://github.com/privacyidea/privacyidea/issues/661).
 
 Administrators (or users) should be able to receive news about updates or bugs.
 
@@ -11,11 +11,11 @@ News can be presented in different channels like:
 * Community
 * Enterprise
 
-The can have different attributes (see #1352)
+The can have different attributes (see [#1352](https://github.com/privacyidea/privacyidea/issues/1352))
 
 ## Download
 
-News should be downloaded or synched and stored locally, so that not every admin downloads all the news again.
+News should be downloaded or synced and stored locally, so that not every admin downloads all the news again.
 A **policy** may decide, which admin or user is allowed to see which news.
 
 The news would then be stored in a **database table** ``news`` with all the attributes.
