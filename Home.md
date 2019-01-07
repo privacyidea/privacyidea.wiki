@@ -36,6 +36,8 @@ How do we ship privacyIDEA?
 
 [[concept: SmartphoneApp]]
 
+[[concept: pushtoken]]
+
 [[concept: smsgateway]]
 
 [[concept: notifications]]
