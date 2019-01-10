@@ -70,6 +70,22 @@ The database columns are:
 
 I.e. a news object is downloaded and is available in two languages. It will create *ones* DB entry in ``news`` and *two* DB entries in ``newstext``.
 
+The text in markdown could look like this:
+
+<pre>
+A new version 4.0 of privacyIDEA will be available on 2020-01-20. 
+**Please be sure to run a backup before upgrading!**
+</pre>
+
+Or it could contain a link to a blog article, that describes the update process.
+
+The markdown can be converted like this:
+
+~~~~python
+import markdown
+html = markdown.markdown(news_text)
+~~~~
+
 The ``inform`` allows HTML like this:
 
 ~~~~javascript
