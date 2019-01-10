@@ -89,6 +89,14 @@ This table contains the information, who has read the news:
 
 ## Policies
 
+It is defined what a user will get displayed.
+We can do **types** and **severities**.
+
+* scope: webui
+* action: news=<TYPE>:<SEVERITY> <TYPE>:<SEVERITY>
+
+This way the policy framework will know, which news a logging in user is supposed to see, which severity level of which type.
+
 ## Program logic
 
 ### Fetching Code
