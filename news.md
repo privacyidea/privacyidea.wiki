@@ -44,6 +44,49 @@ News will be displayed to the user if
 
 ## Database tables
 
+### news
+
+News are downloaded to this table.
+pi.cfg contains a config entry list with the relevant download link.
+
+The database columns are:
+
+* id (sequence)
+* uid
+* pi_version_from (displayed to PI equal or greater than this version)
+* pi_version_to (displayed to PI equal or smaller than this version)
+* valid_from (Do not display before this date)
+* valid_to (Do not display after this date)
+* type (like updateinfo, news, invitation)
+* severity (INFO, WARNING, DANGER)
+* audience (admin, user)
+
+### newstext
+
+* id
+* news_id (reference to news table)
+* language (identfier of the languate "en", "de")
+* text (the actual text as markdown)
+
+I.e. a news object is downloaded and is available in two languages. It will create *ones* DB entry in ``news`` and *two* DB entries in ``newstext``.
+
+The ``inform`` allows HTML like this:
+
+~~~~javascript
+inform.add("New privacyIDEA available. Read <a href='https://privacyidea.org' target=extern_news>more</a>.", {
+  "html": true
+});
+~~~~
+
+### newsread
+
+This table contains the information, who has read the news:
+
+* id
+* news_id
+* username (of the logged in user)
+* realm (of the logged in user)
+
 ## Policies
 
 ## Python Modules
