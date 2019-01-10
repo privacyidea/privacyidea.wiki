@@ -89,4 +89,25 @@ This table contains the information, who has read the news:
 
 ## Policies
 
-## Python Modules
+## Program logic
+
+### Fetching Code
+
+1. fetch all the mentioned urls - this could be files in a diretory.
+   These urls probably contains some yaml files.
+   We could put one news in one file. 
+   So we can also remove files, if they should not processed anymore
+
+2. THe filenames are ``<news_uid.yaml>``, this way, the code can know, which news is already imported into the database.
+
+### Displaying Code
+
+The displaying code runs, when a user logs in. 
+
+1. It checks which news would match according to the user, the policies, the news itself, which news are already read by the user. 
+2. It then displays the news.
+3. It then marks the news as read.
+
+This is of course done via an API endpoint.
+
+The inform.add has no timeount. This way the logging in user *has* to read it and actively remove it.
