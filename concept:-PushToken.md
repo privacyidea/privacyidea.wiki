@@ -4,7 +4,7 @@ The creation of the push token is triggered by ``/token/init``.
 The token enrollment of the push token is also a 2step enrollment.
 In the first step, the privacyIDEA Server creates a QR code with a key uri like this:
 
-    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token
+    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120
 
 ## Tokentype
 
@@ -14,9 +14,14 @@ Basically we use the same schema like for the Google Authenticator and the priva
 The tokentype is followed by the serial number ``PIPU0006EF85``, that was created by the privacyIDEA server. 
 
 ## Parameter: Enrollment URL
-The only parameter is the enrollment URL specified by ``url``.
+This parameter is the enrollment URL specified by ``url``.
 This is the URL, that the push token will contact in the second enrollment step.
 
+## Parameter: Time To Live
+This **optional** parameter is a time, for how long the smartphone token can try to register with the second enrollment
+step (in minutes). The second step could fail to a lot of reasons. So the server can specify how long the phone can try this.
+
+Default value: 10
 
 # Endpoints
 
