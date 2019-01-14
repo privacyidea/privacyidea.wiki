@@ -141,6 +141,8 @@ This way the policy framework will know, which news a logging in user is suppose
 
 ### Fetching Code
 
+We have a test file https://github.com/privacyidea/newsarchiv/tree/tests
+
 1. fetch all the mentioned urls - this could be files in a diretory.
    These urls probably contains some yaml files.
    We could put one news in one file. 
