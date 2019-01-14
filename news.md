@@ -146,7 +146,7 @@ This way the policy framework will know, which news a logging in user is suppose
    We could put one news in one file. 
    So we can also remove files, if they should not processed anymore
 
-2. THe filenames are ``<news_uid.yaml>``, this way, the code can know, which news is already imported into the database.
+2. THe filenames are ``<news_uid>.yaml``, this way, the code can know, which news is already imported into the database.
 
 ### Displaying Code
 
