@@ -103,6 +103,12 @@ This table contains the information, who has read the news:
 * username (of the logged in user)
 * realm (of the logged in user)
 
+## The news files
+
+The news files are yaml files, that look like this:
+
+
+
 ## Policies
 
 It is defined what a user will get displayed.
