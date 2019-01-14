@@ -107,7 +107,25 @@ This table contains the information, who has read the news:
 
 The news files are yaml files, that look like this:
 
+~~~~yaml
+uid: unique-news-id
+pi_version_from: 2.23
+pi_version_to: 2.23.4
+valid_from: 2018-12-31
+valid_to: 2019-04-01
+type: updateinfo
+severity: INFO
+audience: admin
+text:
+   de:
+     Etwas ist faul im Staate Dänemark
+     **und das ist ein fetter text*
+     und das ist ein [link](https://privacyidea.org)
+   en:
+     When shall we three meet again?
+~~~~
 
+This can be simply loaded with ``yaml.safe_load(news)``.
 
 ## Policies
 
