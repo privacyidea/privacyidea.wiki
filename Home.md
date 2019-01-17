@@ -7,11 +7,6 @@ If you are looking for other information, please go here:
 
 [Documentation](http://privacyidea.readthedocs.org)
 
-# What is hot
-
-privacyIDEA is applying for the Google Summer of Code.
-Here we compile an [[Idea list page|Google Summer of Code 2019 Ideas]].
-
 # Development
 
 [[Python3 migration| Python3]]
