@@ -36,6 +36,9 @@ Since this is the most difficult part, there is an extra [[page|Python3Unicode]]
 6. update unicode conversion (`unicode()` -> `six.text_type()`)
 7. fix all usages of `str()` and string literals without explicit type (`b'Hallo'`, `u'Hallo'`)
 
+### tests
+
+The file [`conftest.py`](https://github.com/privacyidea/privacyidea/blob/master/tests/conftest.py) contains the currently excluded tests for Python 3. If a test runs successfully with Python 3, remove the test filename from `conftest.py`.
 
 ## links
 * https://portingguide.readthedocs.io
