@@ -6,6 +6,11 @@ In the first step, the privacyIDEA Server creates a QR code with a key uri like 
 
     otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120
 
+To initialize Firebase on the smartphone without google-services (to choose the Firebase project at runtime), the necessary information has to be provided by the privacyIDEA Server. The information can be extracted from the configuration file 'google-services.json' that is downloaded from the Firebase console for the specific project. 
+The extended key uri with that information could look like this:
+
+    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120&projectid=test-d1231&appid=1:0123456789012:android:0123456789abcdef&apikey=AIzaSyBeFSjwJ8aEcHQaj4-isT-sLAX6lmSrvbb&projectnumber=850240559999
+
 ## Tokentype
 
 Basically we use the same schema like for the Google Authenticator and the privacyIDEA authenticator. The token type is  ``pipush`` (in contrast to ``hotp`` or ``totp``).
@@ -22,6 +27,18 @@ This **optional** parameter is a time, for how long the smartphone token can try
 step (in minutes). The second step could fail to a lot of reasons. So the server can specify how long the phone can try this.
 
 Default value: 10
+
+## Parameter: ProjectID
+The project ID not only identifies the project, but is also used for the DatabaseURL (projID.firebaseio.com) and the StorageBucket (projID.appspot.com). In the json, it is located at project_info/project_id.
+
+## Parameter: AppID
+client/client_info_mobilesdk_app_id
+
+## Parameter: API Key
+client/api_key/current_key
+
+## Parameter: Projectnumber
+project_info/project_number
 
 # Endpoints
 
