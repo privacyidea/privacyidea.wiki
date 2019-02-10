@@ -43,6 +43,19 @@ project_info/project_number
 ## Parameter: enrollment_credential
 This is usually a hex nonce, that the smartphone app needs to present to the enrollment endpoint, to authorize for taking the second enrollment step.
 
+## Implementation idea:
+
+We can combine
+
+* Enrollment Url / Registration Url
+* TTL
+* ProjectID
+* AppID
+* API Key
+* Project Number
+
+into a firebase push service. Store it in its own database and define an Enrollment Policy, which FB Push Service should be used.
+
 # Endpoints
 
 ## Enrollment Endpoint
