@@ -95,12 +95,16 @@ privacyIDEA needs ot get an [access token](https://stackoverflow.com/questions/4
 
 ~~~~http
 POST https://fcm.googleapis.com/v1/projects/<projectid>/messages:send
+
+Content-Type: application/json
+Authorization: Bearer <access token>
+
 {"message":{
   "notification": {
     "title": "FCM Message",
     "body": "This is an FCM Message",
   },
-  "token": "bk3RNwTe3H0:CI2k_HHwgIpoDKCIZvvDMExUdFQ3P1..."  (<- Firebase Token der App)
+  "token": <firebaseoktne of app>
   }
 }
 ~~~~
