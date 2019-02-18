@@ -90,6 +90,22 @@ The response from the privacyIDEA to this enrollment URL call contains a **publi
 
 ## Authentication Endpoint for Smartphone
 
+First the authentication process is triggered.
+privacyIDEA needs ot get an [access token](https://stackoverflow.com/questions/48291682/how-to-get-oauth2-0-token-for-firebase-cloud-messaging) of the firebase service and then send the challenge to the firebase service via:
+
+~~~~http
+POST https://fcm.googleapis.com/v1/projects/<projectid>/messages:send
+{"message":{
+  "notification": {
+    "title": "FCM Message",
+    "body": "This is an FCM Message",
+  },
+  "token": "bk3RNwTe3H0:CI2k_HHwgIpoDKCIZvvDMExUdFQ3P1..."  (<- Firebase Token der App)
+  }
+}
+~~~~
+
+
 The push token app sends the answer of the login request to this authentication endpoint.
 The Firebase push service would send to the smartphone:
 
