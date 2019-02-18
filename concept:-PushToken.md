@@ -88,6 +88,17 @@ On enrollment the smartphone app generates an assymmetric key pair, save the fir
 
 The response from the privacyIDEA to this enrollment URL call contains a **public key of the privacyIDEA server**.
 
+### The token in privacyIDEA
+
+The token is stored in the database with the following information
+
+* firebase config in privacyIDEA
+* smartphone: public key
+* smartphone: firebase token
+* public key from server
+* private key from server
+
+
 ## Authentication Endpoint for Smartphone
 
 First the authentication process is triggered.
