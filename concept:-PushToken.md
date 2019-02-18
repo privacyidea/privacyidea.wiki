@@ -104,7 +104,7 @@ Authorization: Bearer <access token>
     "title": "FCM Message",
     "body": "This is an FCM Message",
   },
-  "token": <firebaseoktne of app>
+  "token": <firebaseokten_of_app>
   }
 }
 ~~~~
