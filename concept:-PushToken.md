@@ -9,7 +9,7 @@ In the first step, the privacyIDEA Server creates a QR code with a key uri like 
 To initialize Firebase on the smartphone without google-services (to choose the Firebase project at runtime), the necessary information has to be provided by the privacyIDEA Server. The information can be extracted from the configuration file 'google-services.json' that is downloaded from the Firebase console for the specific project. 
 The extended key uri with that information could look like this:
 
-    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120&projectid=test-d1231&appid=1:0123456789012:android:0123456789abcdef&apikey=AIzaSyBeFSjwJ8aEcHQaj4-isT-sLAX6lmSrvbb&projectnumber=850240559999
+    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120&projectid=test-d1231&appid=1:0123456789012:android:0123456789abcdef&apikey=AIzaSyBeFSjwJ8aEcHQaj4-isT-sLAX6lmSrvbb&projectnumber=850240559999&enrollment_credential=9311ee50678983c0f29d3d843f86e39405e2b427
 
 ## Tokentype
 
