@@ -43,6 +43,14 @@ project_info/project_number
 ## Parameter: enrollment_credential
 This is usually a hex nonce, that the smartphone app needs to present to the enrollment endpoint, to authorize for taking the second enrollment step.
 
+## Parameter: v
+
+This is the version of the used cryptographic algorithm or the overall enrollment process.
+The smartphone app should "know", which version it supports. If the version is higher than the
+supported version, the smartphone should exit and tell, that the QR code version is not supported on this App version.
+
+default value: 1
+
 ## Implementation idea:
 
 We can combine
