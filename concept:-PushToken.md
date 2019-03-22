@@ -51,6 +51,12 @@ supported version, the smartphone should exit and tell, that the QR code version
 
 default value: 1
 
+## Parameter: sslverify
+
+Indicate whether the rollout urls certificate should be verified by the smartphone. This is only for the rollout process.
+
+default value: 1
+
 ## Implementation idea:
 
 We can combine
@@ -110,7 +116,7 @@ The token is stored in the database with the following information
 ## Authentication Endpoint for Smartphone
 
 First the authentication process is triggered.
-privacyIDEA needs ot get an [access token](https://stackoverflow.com/questions/48291682/how-to-get-oauth2-0-token-for-firebase-cloud-messaging) of the firebase service and then send the challenge to the firebase service via:
+privacyIDEA needs to get an [access token](https://stackoverflow.com/questions/48291682/how-to-get-oauth2-0-token-for-firebase-cloud-messaging) of the firebase service and then send the challenge to the firebase service via:
 
 ~~~~http
 POST https://fcm.googleapis.com/v1/projects/<projectid>/messages:send
@@ -128,22 +134,26 @@ Authorization: Bearer <access token>
 }
 ~~~~
 
+The body consists of key-value pairs. The keys are the following:
+1. nonce
+2. url
+3. serial
+4. question
+5. title
+6. sslverify
+7. signature
 
-The push token app sends the answer of the login request to this authentication endpoint.
-The Firebase push service would send to the smartphone:
+The signature is in Base32 format and the signed string is built like:
 
-1. the transaction_id of this authentication event
-2. the serial number of the token
-3. A nonce issued by the privacyIDEA server
-4. signature
+     {nonce}|{url}|{serial}|{question}|{title}|{sslverify}
 
-The smartphone app can now send the signed nonce (signed with the smartphone priv key) to the privacyIDEA server:
+For the smartphones reponse, the nonce and serial are signed with the smartphones private key. The response looks like this:
 
 ~~~~http
 POST https://privacyideaserver/validate/check
-     transaction_id=<transaction_id>
+     nonce=<nonce_from_request>
      serial=<serial>
-     pass=<signed nonce>
+     signature=<signature>
 ~~~~
 
 ## Polling Endpoint for Application
