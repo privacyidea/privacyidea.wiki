@@ -4,19 +4,22 @@ The creation of the push token is triggered by ``/token/init``.
 The token enrollment of the push token is also a 2step enrollment.
 In the first step, the privacyIDEA Server creates a QR code with a key uri like this:
 
-    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120
+    otpauth://pipush/LABELTEXT?url=https://privacyidea.org/enroll/this/token&ttl=120&serial=PIPU0006EF87
 
-To initialize Firebase on the smartphone without google-services (to choose the Firebase project at runtime), the necessary information has to be provided by the privacyIDEA Server. The information can be extracted from the configuration file 'google-services.json' that is downloaded from the Firebase console for the specific project. 
+To initialize Firebase on the smartphone without google-services (to choose the Firebase project at runtime), the necessary information has to be provided by the privacyIDEA Server. The information can be extracted from the configuration file 'google-services.json' and 'GoogleService.plist' which are downloaded from the Firebase console for the specific project. The information that is required by the app to initalize firebase differs between iOS and Android, therefore the information for both will be in the QR so the App can extract the needed information. 
 The extended key uri with that information could look like this:
 
-    otpauth://pipush/PIPU0006EF85?url=https://privacyidea.org/enroll/this/token&ttl=120&projectid=test-d1231&appid=1:0123456789012:android:0123456789abcdef&apikey=AIzaSyBeFSjwJ8aEcHQaj4-isT-sLAX6lmSrvbb&projectnumber=850240559999&enrollment_credential=9311ee50678983c0f29d3d843f86e39405e2b427
+    otpauth://pipush/LABELTEXT?url=https://privacyidea.org/enroll/this/token&ttl=120&serial=PIPU0006EF87&projectid=test-d1231&appid=1:0123456789012:android:0123456789abcdef&apikey=AIzaSyBeFSjwJ8aEcHQaj4-isT-sLAX6lmSrvbb&projectnumber=850240559999&enrollment_credential=9311ee50678983c0f29d3d843f86e39405e2b427&apikeyios=AIzaSyBeFSjwJ8aEcHQaj4-isT-sLAX6lmSrvbb&appidios=1:0123456789012:ios:0123456789abcdef
 
 ## Tokentype
 
 Basically we use the same schema like for the Google Authenticator and the privacyIDEA authenticator. The token type is  ``pipush`` (in contrast to ``hotp`` or ``totp``).
 
+## Label
+The tokentype is followed by the Label that was created by the privacyIDEA server. This is not necessarily the serial, as this parameter can be modified by policies on the server side and by the user on the smartphone side.
+
 ## Serial
-The tokentype is followed by the serial number ``PIPU0006EF85``, that was created by the privacyIDEA server. 
+The serial is used to identify the Token and immutable. It is sent to the server when authenticating to assign the correct challenge.
 
 ## Parameter: Enrollment URL
 This parameter is the enrollment URL specified by ``url``.
@@ -27,19 +30,6 @@ This **optional** parameter is a time, for how long the smartphone token can try
 step (in minutes). The second step could fail to a lot of reasons. So the server can specify how long the phone can try this.
 
 Default value: 10
-
-## Parameter: ProjectID
-The project ID not only identifies the project, but is also used for the DatabaseURL (projID.firebaseio.com) and the StorageBucket (projID.appspot.com). In the json, it is located at project_info/project_id.
-
-## Parameter: AppID
-client/client_info_mobilesdk_app_id
-
-## Parameter: API Key
-client/api_key/current_key
-
-## Parameter: Projectnumber
-project_info/project_number
-
 ## Parameter: enrollment_credential
 This is usually a hex nonce, that the smartphone app needs to present to the enrollment endpoint, to authorize for taking the second enrollment step.
 
@@ -56,6 +46,26 @@ default value: 1
 Indicate whether the rollout urls certificate should be verified by the smartphone. This is only for the rollout process.
 
 default value: 1
+
+## (Firebase)Parameter: ProjectID
+The project ID not only identifies the project, but is also used for the DatabaseURL (projID.firebaseio.com) and the StorageBucket (projID.appspot.com). In the json, it is located at project_info/project_id.
+Both Android and iOS share this parameter
+
+## (Firebase)Parameter: AppID
+client/client_info_mobilesdk_app_id for Android
+
+## (Firebase)Parameter: AppIDiOS
+from GoogleService.plist, the iOS AppID is different from the Android one
+
+## (Firebase)Parameter: API Key
+client/api_key/current_key for Android
+
+## (Firebase)Parameter: Api Key iOS
+from GoogleService.plist, the iOS Api Key is different from the Android one
+
+## (Firebase)Parameter: Projectnumber
+project_info/project_number, both Android and iOS share this parameter
+
 
 ## Implementation idea:
 
