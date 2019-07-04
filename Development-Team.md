@@ -2,4 +2,4 @@ The following table contains all privacyIDEA/NetKnights committers with their re
 
 * [@fredreichbier](https://github.com/fredreichbier): mostly privacyIDEA server, appliance, LDAP proxy. If noone else is around, I also know a bit about the ownCloud app.
 * [@plettich](https://github.com/plettich): [privacyIDEA](https://github.com/privacyidea/privacyidea), [appliance](https://github.com/NetKnights-GmbH/privacyidea-appliance), [FreeRADIUS](https://github.com/privacyidea/FreeRADIUS), Python 2/3, C, (C++, Perl)
-* [@nilsbehlen]: [Android App](https://github.com/privacyidea/privacyidea-authenticator), [iOS App](https://github.com/privacyidea/privacyidea-authenticator-ios), [Credential Provider](https://github.com/privacyidea/privacyidea-credential-provider), Java, C/C++, Swift, ObjC
+* [@nilsbehlen](https://github.com/nilsbehlen): [Android App](https://github.com/privacyidea/privacyidea-authenticator), [iOS App](https://github.com/privacyidea/privacyidea-authenticator-ios), [Credential Provider](https://github.com/privacyidea/privacyidea-credential-provider), Java, C/C++, Swift, ObjC
