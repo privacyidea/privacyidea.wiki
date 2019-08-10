@@ -13,13 +13,13 @@ The extended key uri with that information could look like this:
 
 ## Tokentype
 
-Basically we use the same schema like for the Google Authenticator and the privacyIDEA authenticator. The token type is  ``pipush`` (in contrast to ``hotp`` or ``totp``).
+Basically we use the same scheme that is used for the Google Authenticator and the privacyIDEA authenticator. The token type is  ``pipush`` (in contrast to ``hotp`` or ``totp``).
 
 ## Label
-The tokentype is followed by the Label that was created by the privacyIDEA server. This is not necessarily the serial, as this parameter can be modified by policies on the server side and by the user on the smartphone side.
+The tokentype is followed by the label that was created by the privacyIDEA server. This is not necessarily the serial, as this parameter can be modified by policies on the server side and by the user on the smartphone side.
 
 ## Serial
-The serial is used to identify the Token and immutable. It is sent to the server when authenticating to assign the correct challenge.
+The serial is used to identify the Token and is immutable. It is sent to the server when authenticating to assign the correct challenge.
 
 ## Parameter: Enrollment URL
 This parameter is the enrollment URL specified by ``url``.
@@ -108,7 +108,7 @@ The URL was initially sent in the QR Code, the app needs to add the parameters i
 
 **pubkey** is the public key of the smartphone app.
 
-On enrollment the smartphone app generates an assymmetric key pair, save the firebase token and the private key and hands the firebase token and the public key to the privacyIDEA Server.
+On enrollment the smartphone app generates an asymmetric key pair, save the firebase token and the private key and hands the firebase token and the public key to the privacyIDEA Server.
 
 The response from the privacyIDEA to this enrollment URL call contains a **public key of the privacyIDEA server**.
 
@@ -157,7 +157,13 @@ The signature is in Base32 format and the signed string is built like:
 
      {nonce}|{url}|{serial}|{question}|{title}|{sslverify}
 
-For the smartphones reponse, the nonce and serial are signed with the smartphones private key. The response looks like this:
+### Smartphone response
+
+If the authentication request is allowed on the smartphone and the signature of the request is valid, the smartphone builds a response for the privacyIDEA Server. The signature is created for the following string:
+
+     {nonce}|{serial}
+
+The complete response looks like this:
 
 ~~~~http
 POST https://privacyideaserver/validate/check
@@ -172,7 +178,7 @@ The application, where the user logs in, uses this endpoint of privacyIDEA to ch
 
 We can utilize the existing endpoint ``GET /token/challenges/`` which is an administrative endpoint.
 
-In the first authenticatoin step the application would memorize the transaction_id and then poll to
+In the first authentication step the application would memorize the transaction_id and then poll to
 
 ~~~~http
 GET /token/challenges/
