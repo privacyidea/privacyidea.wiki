@@ -4,13 +4,17 @@ This document describes our development workflow: How do we handle issues, how d
 
 ## Branches
 
-TODO: Stable branches, feature branches
+Our ``master`` branch represents the current development state. Features are usually added there.
+
+For each major version, we create a *stable branch* called ``branch-x.y``, e.g. [``branch-3.0``](https://github.com/privacyidea/privacyidea/tree/branch-3.0). Hotfixes to already-released stable versions are usually added to the stable branches. Stable branches are then merged back into the master branch.
+
+We do not directly work on the ``master`` branch or the stable branches. Instead, we locally create new branches, diverging either from ``master`` or a stable branch. These branches are usually called ``123/some-shortname``, where "123" refers to an issue number, and "some-shortname" is a short description of the changes. If we are done developing a bugfix, a feature, or a reasonable part of a feature, we open a pull request (see below).
 
 ## Pull Requests and Code Reviews
 
 ##### PR descriptions
 
-We use github's *pull requests*. In general, a pull request description should mention the issue that is being worked on (e.g. "Working on #xyz" or "Closes #xyz", see [keywords](https://help.github.com/en/articles/closing-issues-using-keywords)). The issue should be part of a milestone. This makes it easier to put together changelogs for new releases.
+We use github's *pull requests*. The pull request description mentions the issue that is being worked on (e.g. "Working on #xyz" or "Closes #xyz", see [keywords](https://help.github.com/en/articles/closing-issues-using-keywords)). The issue should be part of a milestone. This makes it easier to put together changelogs for new releases.
 
 ##### Code Reviews
 
@@ -20,7 +24,7 @@ We perform code reviews. Each pull request should be reviewed by one or more tea
 
 In the following, we call the requester of a pull request the *developer* and differentiate between *external contributors* and *team members*:
 
-* External contributors are contributors from the community. An external developer can simply open a pull request. The team then decides on a reviewer and accordingly requests a review.
+* External contributors are contributors from the community. An external contributor can simply open a pull request. The team then decides on a reviewer and accordingly requests a review.
 * A team member explicitly requests a review from one or more other team members. In order to find a suitable reviewer, a developer may refer to the [development team list](Development-Team).
 
 We *do not* request reviews from the whole team, because this makes it hard to delegate responsibility.
