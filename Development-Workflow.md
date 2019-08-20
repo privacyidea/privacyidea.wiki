@@ -4,9 +4,15 @@ This document describes our development workflow: How do we handle issues, how d
 
 ## Branches
 
+##### ``master`` branch
+
 Our ``master`` branch represents the current development state. Features are usually added there.
 
+##### Stable branches
+
 For each major version, we create a *stable branch* called ``branch-x.y``, e.g. [``branch-3.0``](https://github.com/privacyidea/privacyidea/tree/branch-3.0). Hotfixes to already-released stable versions are usually added to the stable branches. Stable branches are then merged back into the master branch.
+
+##### Local branches and Pull Requests
 
 We do not directly work on the ``master`` branch or the stable branches. Instead, we locally create new branches, diverging either from ``master`` or a stable branch. These branches are usually called ``123/some-shortname``, where "123" refers to an issue number, and "some-shortname" is a short description of the changes. If we are done developing a bugfix, a feature, or a reasonable part of a feature, we open a pull request (see below).
 
