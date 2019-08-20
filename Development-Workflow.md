@@ -1,6 +1,6 @@
 We use github's *pull requests* and also perform code reviews. Each pull request should be reviewed by one or more team members before it is merged.
 
-In general, a pull request description should mention the issue that is being worked on (e.g. "Working on #xyz"). The issue should be part of a milestone. This makes it easier to generate the changelog of a new release.
+In general, a pull request description should mention the issue that is being worked on (e.g. "Working on #xyz" or "Closes #xyz", see [keywords](https://help.github.com/en/articles/closing-issues-using-keywords)). The issue should be part of a milestone. This makes it easier to generate the changelog of a new release.
 
 In the following, we call the requester of a pull request the *developer* and differentiate between *external contributors* and *team members*:
 
