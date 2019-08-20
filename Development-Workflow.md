@@ -1,8 +1,16 @@
+This document describes our development workflow: How do we handle issues, how do we develop privacyIDEA, how do we perform code reviews?
+
+## Issues
+
+## Branches
+
+TODO: Stable branches, feature branches
+
 ## Pull Requests and Code Reviews
 
 ##### PR descriptions
 
-We use github's *pull requests*. In general, a pull request description should mention the issue that is being worked on (e.g. "Working on #xyz" or "Closes #xyz", see [keywords](https://help.github.com/en/articles/closing-issues-using-keywords)). The issue should be part of a milestone. This makes it easier to generate the changelog of a new release.
+We use github's *pull requests*. In general, a pull request description should mention the issue that is being worked on (e.g. "Working on #xyz" or "Closes #xyz", see [keywords](https://help.github.com/en/articles/closing-issues-using-keywords)). The issue should be part of a milestone. This makes it easier to put together changelogs for new releases.
 
 ##### Code Reviews
 
@@ -12,7 +20,7 @@ We perform code reviews. Each pull request should be reviewed by one or more tea
 
 In the following, we call the requester of a pull request the *developer* and differentiate between *external contributors* and *team members*:
 
-* External contributors are contributors from the community. An external developer can simply open a pull request. The team then decides on a reviewer and request a review accordingly.
+* External contributors are contributors from the community. An external developer can simply open a pull request. The team then decides on a reviewer and accordingly requests a review.
 * A team member explicitly requests a review from one or more other team members. In order to find a suitable reviewer, a developer may refer to the [development team list](Development-Team).
 
 We *do not* request reviews from the whole team, because this makes it hard to delegate responsibility.
@@ -21,6 +29,14 @@ If the reviewer is currently too busy to deal with the PR, or thinks someone els
 
 The developer is responsible for reminding the reviewer of the pull request. It may also be helpful to sit down together in person to discuss the PR.
 
+##### Reviewing Pull Requests
+
+The reviewer uses the github [code review features](https://github.com/features/code-review/) to add comments and request changes. The developer addresses the remarks in the following commits and adds replies. If the reviewer is satisfied with the changes, the reviewer resolves the respective conversation.
+
+##### Merging a Pull Request
+
+If the reviewer approves a pull request, and if no other reviews have been requested (see below), the reviewer should merge (or rebase or squash and merge) the pull request. when the pull request is merged, the reviewer deletes the feature branch.
+
 ##### Multiple Reviewers
 
-The developer may also request reviews from multiple team members. This may make sense if the PR spans across multiple layers of the architecture (e.g. backend *and* frontend), or if the developer wants both a functional (does the PR fix the bug?) and technical review (is the code review?). If a developer requests multiple reviews, the PR description should explicitly state if *all* reviews should be positive, or if *one* positive review is sufficient.
+The developer may also request reviews from multiple team members. This makes sense if the PR spans across multiple layers of the architecture (e.g. backend *and* frontend), or if the developer wants both a functional (does the PR fix the bug?) and technical review (is the code review?). If a developer requests multiple reviews, the PR description should explicitly state if *all* reviews should be positive, or if *one* positive review is sufficient.
