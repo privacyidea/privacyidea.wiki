@@ -1,7 +1,13 @@
 We need to get a better structure in our development.
 We look at two areas: issues and pull requests.
 
-# Issues
+## Issues
+
+Dimensions:
+* Priority (high/medium/low)
+* Topic(s) (RADIUS/Resolver/...)
+* Type (Bug report/Feature request/Enhancement...)
+* Progress (not assigned/assigned/wip/waiting for review)
 
 ## Labels
 
