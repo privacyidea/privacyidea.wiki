@@ -2,6 +2,12 @@ This document describes our development workflow: How do we handle issues, how d
 
 ## Issues
 
+Dimensions:
+* Priority (high/medium/low)
+* Topic(s) (RADIUS/Resolver/...)
+* Type (Bug report/Feature request/Enhancement...)
+* Progress (not assigned/assigned/wip/waiting for review)
+
 ## Branches
 
 ##### ``master`` branch
