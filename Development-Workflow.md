@@ -1,5 +1,9 @@
 This document describes our development workflow: How do we handle issues, how do we develop privacyIDEA, how do we perform code reviews?
 
+## Terminology
+
+In the following, *"we"* and *"team"* refers to the [privacyIDEA development team](https://github.com/orgs/privacyidea/people). *"External contributors"* refers to contributing developers from the community.
+
 ## Issues
 
 ##### Issue Templates
@@ -42,7 +46,7 @@ We perform code reviews. Each pull request is reviewed by one or more team membe
 
 In the following, we call the requester of a pull request the *developer* and differentiate between *external contributors* and *team members*:
 
-* External contributors are contributors from the community. An external contributor can simply open a pull request. The team then decides on a reviewer and accordingly requests a review.
+* An external contributor can simply open a pull request. The team then decides on a reviewer and accordingly requests a review.
 * A team member explicitly requests a review from one or more other team members. In order to find a suitable reviewer, a developer may refer to the [development team list](Development-Team).
 
 We *do not* request reviews from the whole team, because this makes it hard to delegate responsibility.
