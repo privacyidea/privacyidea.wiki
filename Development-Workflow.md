@@ -2,7 +2,17 @@ This document describes our development workflow: How do we handle issues, how d
 
 ## Issues
 
+##### Issue Templates
+
 We encourage external contributors to use one of the predefined issue templates for bugs and feature requests. We as team members should also try to stick to the issue templates when creating issues. In case of bug reports, we describe our top-level intent, the expected behavior of the system, its actual behavior, and the steps taken to produce it.
+
+##### Assigning Issues
+
+If a team member is assigned to an issue, this means that the team member is planning to start working on that issue.
+
+##### Milestones
+
+For each planned release, we create a github milestone. We add issues to milestones in order to keep track of features that should be implemented or bugs that should be fixed for the respective release. This also helps with creating the release changelog later.
 
 ## Branches
 
