@@ -2,11 +2,7 @@ This document describes our development workflow: How do we handle issues, how d
 
 ## Issues
 
-Dimensions:
-* Priority (high/medium/low)
-* Topic(s) (RADIUS/Resolver/...)
-* Type (Bug report/Feature request/Enhancement...)
-* Progress (not assigned/assigned/wip/waiting for review)
+We encourage external contributors to use one of the predefined issue templates for bugs and feature requests. We as team members should also try to stick to the issue templates when creating issues. In case of bug reports, we describe our top-level intent, the expected behavior of the system, its actual behavior, and the steps taken to produce it.
 
 ## Branches
 
