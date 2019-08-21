@@ -8,7 +8,7 @@ In the following, *"we"* and *"team"* refers to the [privacyIDEA development tea
 
 ##### Issue Templates
 
-We encourage external contributors to use one of the predefined issue templates for bugs and feature requests. In case of bug reports, we describe our top-level intent, the expected behavior of the system, its actual behavior, and the steps taken to produce it.
+We encourage external contributors to use one of the predefined issue templates for bugs and feature requests. In case of bug reports, external contributors as well as team members should describe their top-level intent, the expected behavior of the system, its actual behavior, and the steps taken to produce it.
 
 ##### Assigning Issues
 
