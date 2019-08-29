@@ -13,6 +13,8 @@ If you are looking for other information, please go here:
 
 [[development processes]]
 
+[[GitHub Labels]]
+
 [[Python3 migration| Python3]]
 
 # Tests
