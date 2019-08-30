@@ -5,11 +5,13 @@ We look at two areas: issues and pull requests.
 
 ## Labels
 
+See [[GitHub Labels]]
+
 Todos:
 
-* Check the issue label stylegyde
+* Check the issue label styleguide
 * redefine the labels
-* use the description for the labels, so that everbody has the same understanding of this label
+* use the description for the labels, so that everybody has the same understanding of this label
 
 more thoughts:
 
