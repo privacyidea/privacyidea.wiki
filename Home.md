@@ -9,8 +9,6 @@ If you are looking for other information, please go here:
 
 # Development
 
-[[Development team]]
-
 [[Development processes]]
 
 [[Development workflow]]
