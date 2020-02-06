@@ -1,6 +1,0 @@
-The following table contains all privacyIDEA/NetKnights committers with their respective area of work. It may become useful when choosing reviewers for pull requests.
-
-* [@fredreichbier](https://github.com/fredreichbier): [privacyIDEA](https://github.com/privacyidea/privacyidea), [appliance](https://github.com/NetKnights-GmbH/privacyidea-appliance), [LDAP Proxy](https://github.com/privacyidea/privacyidea-ldap-proxy), Python, PHP, Java, (C)
-* [@plettich](https://github.com/plettich): [privacyIDEA](https://github.com/privacyidea/privacyidea), [appliance](https://github.com/NetKnights-GmbH/privacyidea-appliance), [FreeRADIUS](https://github.com/privacyidea/FreeRADIUS), Python 2/3, C, (C++, Perl)
-* [@nilsbehlen](https://github.com/nilsbehlen): [Android App](https://github.com/privacyidea/privacyidea-authenticator), [iOS App](https://github.com/privacyidea/privacyidea-authenticator-ios), [Credential Provider](https://github.com/privacyidea/privacyidea-credential-provider), Java, C/C++, Swift, ObjC
-* [@mipronimo](https://github.com/mipronimo): [ownCloud](https://github.com/privacyidea/privacyidea-owncloud-app), [SimpleSAMLphp](https://github.com/privacyidea/simplesamlphp-module-privacyidea), [Keycloak](https://github.com/privacyidea/keycloak-provider), PHP, JS, Java
