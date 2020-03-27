@@ -106,9 +106,9 @@ The URL was initially sent in the QR Code, the app needs to add the parameters i
 
 **fbtoken** is the firebase token of the smartphone app.
 
-**pubkey** is the public key of the smartphone app.
+**pubkey** is the public key of the smartphone app (PKCS1 encoded).
 
-On enrollment the smartphone app generates an asymmetric key pair, save the firebase token and the private key and hands the firebase token and the public key to the privacyIDEA Server.
+On enrollment the smartphone app generates an asymmetric key pair, save the firebase token and the private key and hands the firebase token and the public key to the privacyIDEA Server (PKCS1 encoded).
 
 The response from the privacyIDEA to this enrollment URL call contains a **public key of the privacyIDEA server**.
 
