@@ -26,6 +26,7 @@ So the App will poll privacyIDEA to check, if challenges are available:
 
     serial=<tokenserial>
     timestamp=<timestamp>
+    firebase_token=<token>
     signature=SIGNATURE(timestamp, tokenserial)
 
 The signature with the private RSA token key is used to authenticate against privacyIDEA.
@@ -34,3 +35,23 @@ The signature with the private RSA token key is used to authenticate against pri
 The timestamp is used, to avoid replay attacks.
 
 ## Poll response
+
+The polling response contains the challenge. Hey, in fact there could be more than one challenge, how should we handle this?
+
+The challenge data would be basically the data from the FCM:
+https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/smsprovider/FirebaseProvider.py#L130
+which is this signed data, the challenge string:
+
+https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/tokens/pushtoken.py#L549
+
+(or a list of strings, if there is more than one challenge?)
+
+The **nonce** in the string is unique for each authentication request. So the App needs to check, if the same challenge is delivered via Push notification and via Poll by checking the nonce. In this case, the app should only challenge/ask the user once.
+
+## When to poll?
+
+TBD
+
+# Update Firebase Token 
+
+TBD
