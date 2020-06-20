@@ -44,6 +44,8 @@ How do we ship privacyIDEA?
 
 [[concept: pushtoken]]
 
+[[concept: pushtoken-poll]]
+
 [[concept: smsgateway]]
 
 [[concept: notifications]]
