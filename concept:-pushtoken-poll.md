@@ -50,8 +50,24 @@ The **nonce** in the string is unique for each authentication request. So the Ap
 
 ## When to poll?
 
-TBD
+* A push token nees to be available in the App
+* Immediately when the App is opened / put into forground we can do the first poll
+* all 10 (or whichever number) we can poll.
+* When hitting a refresh button in the app
 
 # Update Firebase Token 
 
-TBD
+This is not necessarily something that has directly to do with push poll, but: firebase_tokens can change. A callback is triggered, if firebase changes the token of a device. So the app can listen to this call back and change the firebase token in the app and it needs to notify privacyIDEA, that the firebase_token has been changed.
+
+The app can call an endpoint per push token:
+
+    POST https://privacyidea/ttype/push
+
+    new_fb_token
+    serial
+    timestamp
+    signature(new_fb_token, serial, timestamp)
+
+It will sign the firebase_token and the serial to send this to the endpoint for updating the firebase_token in privacyIDEA.
+
+A timestamp is again included. Otherwise a replay attack from last year could rendet a push token invalid.
