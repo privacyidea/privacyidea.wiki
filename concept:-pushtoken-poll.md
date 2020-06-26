@@ -24,7 +24,6 @@ The app will poll privacyIDEA to check if challenges are available:
 
     serial=<tokenserial>
     timestamp=<timestamp>
-    firebase_token=<token>
     signature=SIGNATURE(timestamp, tokenserial)
 
 The signature with the token private RSA key is used to authenticate against privacyIDEA.
