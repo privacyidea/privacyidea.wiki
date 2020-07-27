@@ -7,6 +7,9 @@ The app could fetch (HTTP GET) the challenge data privacyIDEA would usually send
 It is this data:
 https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/smsprovider/FirebaseProvider.py#L128
 
+a.k.a. the smartphone_data in the pushtoken type:
+https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/tokens/pushtoken.py#L541 with signature.
+
 The app can poll the data via
 
    GET https://privacyidea/ttype/push
