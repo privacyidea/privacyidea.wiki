@@ -12,7 +12,7 @@ https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/tokens/pu
 
 The app can poll the data via
 
-   GET https://privacyidea/ttype/push
+    GET https://privacyidea/ttype/push
 
 This is the very same endpoint, that is sent to the app during the first [registration step](https://github.com/privacyidea/privacyidea/wiki/concept%3A-PushToken#parameter-enrollment-url)
 This URL needs to be stored for **each** push token in the smartphone app, since each push token could be enrolled on a different privacyIDEA server.
@@ -23,30 +23,63 @@ This URL needs to be stored for **each** push token in the smartphone app, since
 
 The app will poll privacyIDEA to check if challenges are available:
 
-    GET https://privacyidea/ttype/push
+    GET /ttype/push HTTP/1.1
+    Host: example.com
 
     serial=<tokenserial>
     timestamp=<timestamp>
-    signature=SIGNATURE(timestamp, tokenserial)
+    signature=SIGNATURE(tokenserial|timestamp)
 
-The signature with the token private RSA key is used to authenticate against privacyIDEA.
-(signature could either be sent as parameter or as header)
+The timestamp should be a string conforming to ISO 8601. If no timezone offset is present, UTC is assumed by the server.
+
+The signature is created from the string `"<tokenserial>|<timestamp>"` with the token private RSA key and is used to verify authenticity against privacyIDEA.
 
 The timestamp is used to avoid replay attacks.
 
 ## Poll response
 
-The polling response contains the challenge. Hey, in fact there could be more than one challenge, how should we handle this?
+The polling response contains a list of challenges.
 
-The challenge data would basically be the data from the FCM:
-https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/smsprovider/FirebaseProvider.py#L130
-which is this signed data, the challenge string:
+    HTTP/1.1 200 OK
+    Content-Type: application/json
 
-https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/tokens/pushtoken.py#L549
+    {
+      "jsonrpc": "2.0",
+      "result": {
+        "status": true,
+        "value": [
+          {
+            "nonce": "TGFATZDC72XKLVZLYN2KJQHV5NG2HV7T",
+            "question": "Do you want to confirm the login?",
+            "serial": "PIPU00009D55",
+            "title": "privacyIDEA",
+            "sslverify": "1",
+            "url": "http://test/ttype/push",
+            "signature": "<data>"
+          }
+        ]
+      },
+      "version": "privacyIDEA 3.4.dev2",
+      "versionnumber": "3.4.dev2",
+      "id": 1,
+      "time": 1597066914.4999092
+    }
 
-(or a list of strings, if there is more than one challenge?)
+In case no challenge is available the `"value"` is just an empty list.
 
 The **nonce** in the string is unique for each authentication request. So the App needs to check, if the same challenge is delivered via Push notification and via Poll by checking the nonce. In this case, the app should only challenge/ask the user once.
+
+### Possible error results:
+- Timestamp not in ISO format: `{"status": false, "error": {"message": "ERR10: Could not parse timestamp <timestamp>. ISO-Format required."}}`
+- Timestamp out of sync: `{"status": false, "error": {"message": "ERR10: Timestamp <timestamp> not in valid range."}}`
+- Serial does not exist: `{"status": false, "error": {"message": "ERR10: Could not verify signature!"}}`
+- Signature failure: `{"status": false, "error": {"message": "ERR10: Could not verify signature!"}}`
+
+The error code is always `HTTP/1.0 400 BAD REQUEST`
+
+### Implementation detail:
+If the timestamp corresponds to the allowed time interval, the only error is `"Could not verify signature!"` regardless of the actual error (token not found, signature wrong, token not properly configured, ...).
+This is to avoid disclosing information about the push tokens in the system. However by comparing the time span of the request it could be possible to determine if i.e. a signature was verified or not.
 
 ## When to poll?
 
