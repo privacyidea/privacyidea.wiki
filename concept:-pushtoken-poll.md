@@ -28,7 +28,7 @@ The app will poll privacyIDEA to check if challenges are available:
 
     serial=<tokenserial>
     timestamp=<timestamp>
-    signature=SIGNATURE(tokenserial|timestamp)
+    signature=SIGNATURE(<tokenserial>|<timestamp>)
 
 The timestamp should be a string conforming to ISO 8601. If no timezone offset is present, UTC is assumed by the server.
 
