@@ -30,10 +30,10 @@ Connected Issues:
 
 Currently privacyIDEA only has a *localCA* module. (see [CA Connectors](https://privacyidea.readthedocs.io/en/latest/configuration/caconnectors.html))
 
-The idea is, to add a further CA connector to talk to be able Microsoft CA.
+The idea is, to add a further CA connector to be able to talk to the Microsoft CA.
 
 Connected Issues:
-* [ ] https://github.com/privacyidea/privacyidea/issues/818 (This uses SCEP, but it would be great if we could to RPC)
+* [ ] https://github.com/privacyidea/privacyidea/issues/818 (This uses SCEP, but it would be great if we could do RPC)
 
 ## 3. Provide a Windows graphical client to enroll Yubikeys
 
