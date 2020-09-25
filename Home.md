@@ -60,6 +60,8 @@ How do we ship privacyIDEA?
 
 [[concept: certificates]]
 
+[[concept: Smartcard Enrollment]]
+
 [[concept: policies]]
 
 [[concept: statistics]]
