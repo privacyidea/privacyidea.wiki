@@ -70,6 +70,7 @@ In case no challenge is available the `"value"` is just an empty list.
 The **nonce** in the string is unique for each authentication request. So the App needs to check, if the same challenge is delivered via Push notification and via Poll by checking the nonce. In this case, the app should only challenge/ask the user once.
 
 ### Possible error results:
+- Polling not allowed: `{"status": false, "error": {"message": "ERR303: Polling not allowed!"}}`
 - Timestamp not in ISO format: `{"status": false, "error": {"message": "ERR10: Could not parse timestamp <timestamp>. ISO-Format required."}}`
 - Timestamp out of sync: `{"status": false, "error": {"message": "ERR10: Timestamp <timestamp> not in valid range."}}`
 - Serial does not exist: `{"status": false, "error": {"message": "ERR10: Could not verify signature!"}}`
@@ -94,13 +95,14 @@ This is not necessarily something that has directly to do with push poll, but: f
 
 The app can call an endpoint per push token:
 
-    POST https://privacyidea/ttype/push
+    POST /ttype/push HTTP/1.1
+    Host: example.com
 
-    new_fb_token
-    serial
-    timestamp
-    signature(new_fb_token, serial, timestamp)
+    new_fb_token=<new firebase token>
+    serial=<tokenserial>
+    timestamp=<timestamp>
+    signature=SIGNATURE(<new firebase token>|<tokenserial>|<timestamp>)
 
-It will sign the firebase_token and the serial to send this to the endpoint for updating the firebase_token in privacyIDEA.
+It will sign the firebase_token, the serial and the timestamp to send this to the endpoint for updating the firebase_token in privacyIDEA.
 
 A timestamp is included again. Otherwise a replay attack from last year could render a push token invalid.
