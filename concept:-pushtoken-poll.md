@@ -59,10 +59,10 @@ The polling response contains a list of challenges.
           }
         ]
       },
-      "version": "privacyIDEA 3.4.dev2",
-      "versionnumber": "3.4.dev2",
+      "version": "privacyIDEA <version>",
       "id": 1,
-      "time": 1597066914.4999092
+      "time": <timestamp>,
+      "signature": "rsa_sha256_pss:<response signature>"
     }
 
 In case no challenge is available the `"value"` is just an empty list.
@@ -88,21 +88,3 @@ This is to avoid disclosing information about the push tokens in the system. How
 * Immediately when the App is opened / put into forground we can do the first poll
 * Every 10s (or whichever number) we can poll
 * When hitting a refresh button in the app / pulling downwards
-
-# Update Firebase Token 
-
-This is not necessarily something that has directly to do with push poll, but: firebase_tokens can change. A callback is triggered, if firebase changes the token of a device. So the app can listen to this callback and notify privacyIDEA that the firebase_token has been changed.
-
-The app can call an endpoint per push token:
-
-    POST /ttype/push HTTP/1.1
-    Host: example.com
-
-    new_fb_token=<new firebase token>
-    serial=<tokenserial>
-    timestamp=<timestamp>
-    signature=SIGNATURE(<new firebase token>|<tokenserial>|<timestamp>)
-
-It will sign the firebase_token, the serial and the timestamp to send this to the endpoint for updating the firebase_token in privacyIDEA.
-
-A timestamp is included again. Otherwise a replay attack from last year could render a push token invalid.
