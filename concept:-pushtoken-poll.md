@@ -85,6 +85,6 @@ This is to avoid disclosing information about the push tokens in the system. How
 ## When to poll?
 
 * At least one push token needs to be enrolled in the app
-* Immediately when the App is opened / put into forground we can do the first poll
+* Immediately when the App is opened / put into foreground we can do the first poll
 * Every 10s (or whichever number) we can poll
 * When hitting a refresh button in the app / pulling downwards
