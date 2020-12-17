@@ -1,6 +1,7 @@
 This relates to [#1352](https://github.com/privacyidea/privacyidea/issues/1352) but can also relate to [#614](https://github.com/privacyidea/privacyidea/issues/614) and [#661](https://github.com/privacyidea/privacyidea/issues/661).
 
 Administrators (or users) should be able to receive news about updates or bugs.
+We also need an extra channel with news, that are only available to enterprise customers.
 
 # Top level view
 
@@ -11,7 +12,7 @@ News can be presented in different channels like:
 * Community
 * Enterprise
 
-The can have different attributes (see [#1352](https://github.com/privacyidea/privacyidea/issues/1352))
+They can have different attributes (see [#1352](https://github.com/privacyidea/privacyidea/issues/1352))
 
 ## Download
 
@@ -19,6 +20,21 @@ News should be downloaded or synced and stored locally, so that not every admin 
 A **policy** may decide, which admin or user is allowed to see which news.
 
 The news would then be stored in a **database table** ``news`` with all the attributes.
+
+The news could either be downloaded on each login (active action by an admin) or via a cron job.
+Maybe a cronjob makes more sence, this way we can also update news, even if an administrator does not login for a while.
+Then, event handlers could also make use of the news.
+
+## Channels and Authentication
+
+We should distinguish news for community (latest version) and news for admins (bug notifications, end of life) (see #2560).
+
+Thus the privacyIDEA machine needs somehow to authenticate when fetching the news. An enterprise edition can have additional 
+authentication means to authenticate. The privacyIDEA machine could send the subscription file (We could also switch from a subscripton
+file to an x509 certificate for subscription and then this could be used to verify the request - webserver authentication).
+
+* x509 certificate: Pro, we can use simple webserver folders. Con, we need to change from the subscription file to x509 certificates.
+* Subscription file: Con, we need to implement our own application (complexity in the backend). Pro, no need to change anything in privacyIDEA.
 
 ## Display news
 
