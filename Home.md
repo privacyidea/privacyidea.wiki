@@ -38,30 +38,34 @@ How do we ship privacyIDEA?
 
 [[news]]
 
+[[concept: certificates]]
+
 [[concept: datetime]]
 
-[[concept: SmartphoneApp]]
+[[concept: event handling]]
+
+[[concept: fuzzy authentication]]
+
+[[concept: high availability]]
+
+[[concept: machines or remote.app]]
+
+[[concept: notifications]]
+
+[[concept: policies]]
 
 [[concept: pushtoken]]
 
 [[concept: pushtoken-poll]]
 
-[[concept: smsgateway]]
-
-[[concept: notifications]]
-
-[[concept: event handling]]
-
-[[concept: high availability]]
-
-[[concept: fuzzy authentication]]
-
-[[concept: machines or remote.app]]
-
-[[concept: certificates]]
-
 [[concept: Smartcard Enrollment]]
 
-[[concept: policies]]
+[[concept: SmartphoneApp]]
+
+[[concept: smsgateway]]
 
 [[concept: statistics]]
+
+
+
+
