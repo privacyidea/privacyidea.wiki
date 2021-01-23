@@ -66,6 +66,8 @@ How do we ship privacyIDEA?
 
 [[concept: statistics]]
 
+[[concept: user attributes]]
+
 
 
 
