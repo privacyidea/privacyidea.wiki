@@ -1,0 +1,84 @@
+This is derived from issue #680.
+
+Although privacyIDEA reads user from existing user stores like LDAP or AD, in some cases it can be necessary to add additional information to the users. Some information might not be available in the user store or can not be managed in the used store.
+The token admin e.g. wants to avoid, that a domain admin can change this user information, certain user settings, because it has a security relevance and the domain admin might not be entightled to do these security relevant settings in the user store.
+
+# Top level requirements
+
+Be able to add information to existing users within privacyIDEA.
+
+# General questions
+
+* should we call it user_option or user_attribute?
+  The user is read from an external user source and already has attributes. So we are adding *additional attributes*, *internal attributes*,
+  *additional options*. We need to avoid name clashing.
+
+# Implementation
+
+## Database
+
+Just like the ``tokeninfo`` is attached to a token, we could attach these additional user_attributes to users.
+In contrast to a token (which has a database ID), we have no unique id for a user, but the user is identified by the tuple 
+(user_id, resolver, realm_id).
+
+Thus the database table contains the following columns:
+
+* user_id (to identify the user object)
+* resolver (to identify the user object)
+* realm_id (to identify the user object)
+* attribute_key
+* attribute_value
+* attribute_type
+
+The attribute type could identify how the value is to be interpreted. -- like storing encrypted values / passwords.
+
+We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. This is be equivilent to the token info REST API.
+
+The user_attributes should be returned when calling ``GET /user``.
+
+## Using User attributes in polices
+
+Just like the *tokeninfo* user_attributes should also be used in policies.
+See https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/policy.py#L756
+
+## Policies to set or delete user attributes
+
+The *additional user attributes* can be set and deleted by either an admin or a user.
+
+In the scopes *admin* and *user* this could be:
+
+* set_user_attributes
+* delete_user_attributes
+
+``set_user_attributes`` takes a dict
+
+    {
+    "attr1": ["value1", "value2"],
+    "attr2": ["*"],
+    "*" : ["1", "2"]
+    }
+
+Meaning, it is allowed to set the attribute *attr1* either to the value *value1* or *value2*. The UI will provide a dropdown for this.
+*This ensures, that the service desk user will not mis-type the value for a certain user attribute!*
+
+The *attr2* could take any manual value.
+
+All other attributes ("*"), would only have the allowed values of "1" or "2".
+
+``delete_user_attributes`` would simply take a comma separated list of attribute keys, that the admin (or user) is allowed to delete.
+
+## WebUI
+
+In the user view the additional attributes can be set. This could be a list, similar to the list of the tokens of a user.
+I specific values are defined in the policy, then we will have a dropdown.
+
+## Event handler to set or delete user attributes
+
+A new event handler modules allows to set, modify or delete user attributes.
+This way, we can e.g. add attributes to a user, if he gets a token enrolled or has enrolled a token himself...
+
+# Related topics
+
+* Allow the usage of user_attributes in policies like in  #1436
+* Use user_attributes for grouping users like in #285, for assigning tokens to machines.
+* 
