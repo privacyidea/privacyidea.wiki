@@ -62,8 +62,6 @@ How do we ship privacyIDEA?
 
 [[concept: SmartphoneApp]]
 
-[[concept: smsgateway]]
-
 [[concept: statistics]]
 
 [[concept: user attributes]]
