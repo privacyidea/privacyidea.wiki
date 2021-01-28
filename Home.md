@@ -66,6 +66,8 @@ How do we ship privacyIDEA?
 
 [[concept: user attributes]]
 
+[[concept: configuration import/export]]
+
 
 
 
