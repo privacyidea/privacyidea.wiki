@@ -34,6 +34,8 @@ Thus the database table contains the following columns:
 
 The attribute type could identify how the value is to be interpreted. -- like storing encrypted values / passwords.
 
+## REST API
+
 We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. ``GET /user/attributes``. This is equivilent to the token info REST API.
 
 The endpoint ``POST /token/info/<serial>/<key>`` is easier to handle since the token is uniquely identified by the one serial number.
