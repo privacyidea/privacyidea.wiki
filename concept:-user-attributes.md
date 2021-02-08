@@ -36,7 +36,14 @@ The attribute type could identify how the value is to be interpreted. -- like st
 
 ## REST API
 
-We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. ``GET /user/attributes``. This is equivilent to the token info REST API.
+We need a REST API to *set* and *delete* user_attributes: 
+
+* ``POST /user/attributes``, 
+* ``DELETE /user/attributes``. 
+* ``GET /user/attributes``. 
+
+This is equivilent to the tokeninfo REST API.
+While the attributes are also returned with a normal ``GET /user/<username>`` we probably should have an endpoint to explicitly get the internal/additional attributes.
 
 The endpoint ``POST /token/info/<serial>/<key>`` is easier to handle since the token is uniquely identified by the one serial number.
 The user is harder to identify. 
