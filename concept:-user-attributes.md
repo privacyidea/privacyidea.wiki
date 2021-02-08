@@ -85,6 +85,11 @@ All other attributes ("*"), would only have the allowed values of "1" or "2".
 In the user view the additional attributes can be set. This could be a list, similar to the list of the tokens of a user.
 I specific values are defined in the policy, then we will have a dropdown.
 
+If the internal attributes are returned in the same way like the userstore attributes, then it is totally transparent for *displaying* the user details. 
+
+We should have an attional button (if the admin or user is allowed to do so), which says, "Edit internal attributes". Then the admin/user
+could get only the internal attributes (via ``GET /user/attributes/...``) and then edit them accordingly.
+
 ## Event handler to set or delete user attributes
 
 A new event handler modules allows to set, modify or delete user attributes.
