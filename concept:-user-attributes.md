@@ -21,6 +21,8 @@ Just like the ``tokeninfo`` is attached to a token, we could attach these additi
 In contrast to a token (which has a database ID), we have no unique id for a user, but the user is identified by the tuple 
 (user_id, resolver, realm_id).
 
+**Question**: Should the user be identified only by (user_id, resolver) or by (user_id, resolver, realm_id). Should be be able to have different attributes if the user is located in different realms or should the user object in one user store have the same attributes in all realms. Well, for privacyIDEA the object from one user store can be different user objects in different realms. So I think we should have the attributes also attached to the realm.
+
 Thus the database table contains the following columns:
 
 * user_id (to identify the user object)
