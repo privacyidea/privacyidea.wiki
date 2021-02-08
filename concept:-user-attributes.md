@@ -34,9 +34,20 @@ Thus the database table contains the following columns:
 
 The attribute type could identify how the value is to be interpreted. -- like storing encrypted values / passwords.
 
-We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. This is equivilent to the token info REST API.
+We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. ``GET /user/attributes``. This is equivilent to the token info REST API.
 
-The user_attributes should be returned when calling ``GET /user``.
+The endpoint ``POST /token/info/<serial>/<key>`` is easier to handle since the token is uniquely identified by the one serial number.
+The user is harder to identify. 
+
+**Question**: Should we do this via parameters or via the URL like ``POST /user/attribute/<realm>/<resolver>/<uid>/<key>``?
+
+### Overwriting originial attributes
+
+The user_attributes should be returned when calling ``GET /user``. If we simply add the attributes to the user default return values, 
+we can easily overwrite existing attributes from the user store. This would allow for new scenarios on the one hand.
+On the other hand these attributes would be handled in the same way by all other components like the FreeRADIUS plugin.
+
+**Question**: How are we supposed to support multi-value attributes?
 
 ## Using User attributes in polices
 
