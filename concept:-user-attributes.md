@@ -1,6 +1,6 @@
 This is derived from issue [#680](https://github.com/privacyidea/privacyidea/issues/680).
 
-Although privacyIDEA reads user from existing user stores like LDAP or AD, in some cases it can be necessary to add additional information to the users. Some information might not be available in the user store or can not be managed in the used store.
+Although privacyIDEA reads users from existing user stores like LDAP or AD, in some cases it can be necessary to add additional information to the users. Some information might not be available in the user store or can not be managed in the used store.
 The token admin e.g. wants to avoid, that a domain admin can change this user information, certain user settings, because it has a security relevance and the domain admin might not be entightled to do these security relevant settings in the user store.
 
 # Top level requirements
