@@ -34,7 +34,7 @@ Thus the database table contains the following columns:
 
 The attribute type could identify how the value is to be interpreted. -- like storing encrypted values / passwords.
 
-We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. This is be equivilent to the token info REST API.
+We need a REST API to *set* and *delete* user_attributes: ``POST /user/attributes``, ``DELETE /user/attributes``. This is equivilent to the token info REST API.
 
 The user_attributes should be returned when calling ``GET /user``.
 
@@ -81,6 +81,6 @@ This way, we can e.g. add attributes to a user, if he gets a token enrolled or h
 
 # Related topics
 
-* Allow the usage of user_attributes in policies like in  #1436
-* Use user_attributes for grouping users like in #285, for assigning tokens to machines.
+* Allow the usage of user_attributes in policies like in  [#1436](https://github.com/privacyidea/privacyidea/issues/1436)
+* Use user_attributes for grouping users like in [#285](https://github.com/privacyidea/privacyidea/issues/285), for assigning tokens to machines.
 * 
