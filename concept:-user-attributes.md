@@ -75,7 +75,11 @@ In the scopes *admin* and *user* this could be:
 * set_user_attributes
 * delete_user_attributes
 
-``set_user_attributes`` takes a dict
+``set_user_attributes`` takes sth like a dict. We need to be a bit tricky here, since policy values does not allow comma.
+
+    attr1: value1 value2 attr2: * *: 1 2
+
+   which would be a dict liek this:
 
     {
     "attr1": ["value1", "value2"],
@@ -90,7 +94,7 @@ The *attr2* could take any manual value.
 
 All other attributes ("*"), would only have the allowed values of "1" or "2".
 
-``delete_user_attributes`` would simply take a comma separated list of attribute keys, that the admin (or user) is allowed to delete.
+``delete_user_attributes`` would simply take a space separated list of attribute keys, that the admin (or user) is allowed to delete.
 
 ## WebUI
 
