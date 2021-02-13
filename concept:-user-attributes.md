@@ -63,6 +63,9 @@ On the other hand these attributes would be handled in the same way by all other
 Just like the *tokeninfo* user_attributes should also be used in policies.
 See https://github.com/privacyidea/privacyidea/blob/master/privacyidea/lib/policy.py#L756
 
+.. Note:: Since we implement it that way, that additional attributes are returned within the userinfo ``User_obj.info``
+   just overlapping the info from the resolver, we get this feature immediately free of charge.
+
 ## Policies to set or delete user attributes
 
 The *additional user attributes* can be set and deleted by either an admin or a user.
