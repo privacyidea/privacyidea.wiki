@@ -13,6 +13,8 @@ Be able to add information to existing users within privacyIDEA.
   The user is read from an external user source and already has attributes. So we are adding *additional attributes*, *internal attributes*,
   *additional options*. We need to avoid name clashing.
 
+Call it **custom user attributes**.
+
 # Implementation
 
 ## Database
