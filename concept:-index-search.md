@@ -6,17 +6,28 @@ Users have to be resolved to be searched. Even with quick Resolver connections, 
 
 To overcome these issues, privacyIDEA could provide interfaces to one or two search providers like elasticsearch, lucene and others. These index the data of privacyIDEA the admin would like to be able to search for. The index can even run on a different machine than privacyIDEA. However, this brings the risk of searching outdated data.
 
-Keeping the cached index in sync with privacyIDEA can be done with logstash/elasticsearch as explayned here https://www.elastic.co/de/blog/how-to-keep-elasticsearch-synchronized-with-a-relational-database-using-logstash
+Keeping the cached index in sync with privacyIDEA can be done with logstash/elasticsearch as explained here https://www.elastic.co/de/blog/how-to-keep-elasticsearch-synchronized-with-a-relational-database-using-logstash
 
 ## Key steps
 
 * Define the index design. How to map data to the index?
 * Write documentation how to setup and sync the indices
 * Implement a search provider framework
-* Implement providers for SQLAlchemy (fallback with limited functionality), elasticsearch and lucene
+* Implement providers for 
+  * SQLAlchemy (fallback with limited functionality)
+  * elasticsearch
+  * lucene
   These providers will hold the interface to query search engines for token, user and policy information
 
 To have a quick search for any kind of data within privacyIDEA, indexing of this data and using a sophisticated would enhance the search speed a lot and at the same time reduces the amount of core code within privacyIDEA.
+
+## Starting points for the implementation
+
+* One of the most active SQLAlchemy/Flask interfaces to search indexers is [flask-msearch](https://github.com/honmaple/flask-msearch).
+  It can use three backends "simple", whoosh and elasticsearch.
+* Another, not so active interface is [Flask-WhooshAlchemy3](https://github.com/blakev/Flask-WhooshAlchemy3) (not active anymore since 2020)
+* whoosh is an indexer written in python https://github.com/mchaput/whoosh. It stores the index in plain text files.
+* elasticsearch is a powerful search engine, written in Java, developed by elastic https://www.elastic.co/elasticsearch/
 
 ## REST endpoint `GET /search`
 
