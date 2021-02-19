@@ -13,9 +13,10 @@ Keeping the cached index in sync with privacyIDEA can be done with logstash/elas
 * Define the index design. How to map data to the index?
 * Write documentation how to setup and sync the indices
 * Implement a search provider framework
-* Implement providers for 
-  * SQLAlchemy (fallback with limited functionality)
+* Implement providers (accessible with SQLAlchemy)
+  * MySQL FULLTEXT INDEX (fallback with limited functionality)
   * elasticsearch
+  * whoosh
   * lucene
   These providers will hold the interface to query search engines for token, user and policy information
 
