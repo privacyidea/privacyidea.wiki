@@ -68,6 +68,6 @@ How do we ship privacyIDEA?
 
 [[concept: configuration import/export]]
 
-
+[[concept: index search]]
 
 
