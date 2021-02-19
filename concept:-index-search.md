@@ -2,9 +2,11 @@
 
 privacyIDEA should get a searchbar on the dashboard to enable the admins to quickly find information within privacyIDEA. The most prominent types of information are Tokens and Users.
 For tokens the user would like to not search only by serial, but maybe also by description, some tokeninfo or rollout state - we do not know exactly and implementing this would involve lots of database queries and lots of additional logics within privacyIDEA.
-Users have to be resolved to be searched. Even with quick Resolver connections, this can take unbearingly long.
+Users have to be resolved to be searched. Even with quick Resolver connections, this can take unbearingly long. Also the database/server which is responsible for the authentication, should not be busy with processing search queries.
 
-To overcome these issues, privacyIDEA could provide interfaces to one or two search providers like elasticsearch, lucene and others. 
+To overcome these issues, privacyIDEA could provide interfaces to one or two search providers like elasticsearch, lucene and others. These index the data of privacyIDEA the admin would like to be able to search for. The index can even run on a different machine than privacyIDEA. However, this brings the risk of searching outdated data.
+
+Keeping the cached index in sync with privacyIDEA can be done with logstash/elasticsearch as explayned here https://www.elastic.co/de/blog/how-to-keep-elasticsearch-synchronized-with-a-relational-database-using-logstash
 
 ## Key steps
 
@@ -14,7 +16,55 @@ To overcome these issues, privacyIDEA could provide interfaces to one or two sea
 * Implement providers for SQLAlchemy (fallback with limited functionality), elasticsearch and lucene
   These providers will hold the interface to query search engines for token, user and policy information
 
-
 To have a quick search for any kind of data within privacyIDEA, indexing of this data and using a sophisticated would enhance the search speed a lot and at the same time reduces the amount of core code within privacyIDEA.
 
-https://www.elastic.co/de/blog/how-to-keep-elasticsearch-synchronized-with-a-relational-database-using-logstash
+## REST endpoint `GET /search`
+
+The endpoint should take parameters 
+* **searchtypes** (list, optional)
+* **query** (string) 
+* **deep** (bool) 
+* _potentially_ **continue** (optional, json)
+
+The **searchtypes** specifies which part(s) of privacyIDEA should be searched. At present this should be either user or serial but may be extended to policies, events and all sorts of documentation. If the searchtype is not given, the search will apply the query everywhere. The search of the different sections happens in the order of element in searchtypes.
+
+### Process the query
+
+The **query** parameter is obvious. It holds the search string but may also contain additional conditions by e.g. `serial:PIS*`. By default, the search call will return once a section got results (early return). The searchtypes that were already searched are returned in the "searched" field. Therefore the search can be continued by issuing another request to /search with the searchtypes from the returned "searched" field (those are just skipped by the server).
+Alternatively: one could issue a new request to /search by giving the full response of the old request as a **continue** parameter. By doing this, privacyIDEA can actually _append_ the new results to the old response.
+The **deep** parameter is used to prevent an early return of the search results. With this parameter, all searchtypes will be processed before the full result is returned.
+
+>> _Are there other possibilities to realize continuous return of results?_
+
+### Return of results
+
+The results will be returned grouped by searchtype. The list of results for each searchtype should have a count value with the number of matches to easily identify if there are matches for this searchtype.
+
+```json
+        {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "status": true,
+            "value": [
+              {
+                "searched": ["user"],
+                "user": {
+                  "realm1": [{ <user1> }, { <user2> }], 
+                  "realm2": [{ <user3> }, { <user4> }],
+                  "count": 4
+                },
+                "token": { },
+              },
+            ],
+          }
+        }
+```
+
+### Access restrictions
+
+Access restrictions by policies would be implemented at the endpoint level. Since the general `/search` endpoint involves access to different policy-restricted data, we need additional decorators for the endpoint.
+
+## Search on Dashboard
+
+The search will be shown as a single search bar. The results will be shown as a list per searchtype (since we need different column names). The result lists will be shown only if there are results and hidden if the search bar is empty.
