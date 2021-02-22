@@ -135,6 +135,8 @@ If "attr1" is selected as key, then a drop down box for "value1" and "value2" ha
 If "attr2" is selected, a text field has to be displayed for the value.
 
 This could be similar to the *options* in the HTTPSmSGatewayProvider.
+
+
   
 
 ## Event handler to set or delete user attributes
