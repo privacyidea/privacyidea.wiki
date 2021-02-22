@@ -81,7 +81,7 @@ In the scopes *admin* and *user* this could be:
 
     attr1: value1 value2 attr2: * *: 1 2
 
-   which would be a dict liek this:
+   which would be a dict like this:
 
     {
     "attr1": ["value1", "value2"],
@@ -107,6 +107,21 @@ If the internal attributes are returned in the same way like the userstore attri
 
 We should have an attional button (if the admin or user is allowed to do so), which says, "Edit internal attributes". Then the admin/user
 could get only the internal attributes (via ``GET /user/attributes/...``) and then edit them accordingly.
+
+So UI needs to know, which attributes can be edited. Thus we need an additional endpoint, that is called to get the settable attributes.
+This endpoint can be either called by the administrator for the current user in editing or for the user, who is editing his own data.
+The endpoint could be ``GET /user/editable_attributes/`` which would return a list of attibutes, that can be edited. (what about deleting?)
+
+~~~~json
+{
+   "set": {    
+       "attr1": ["value1", "value2"],
+       "attr2": ["*"],
+       "*" : ["1", "2"]
+       },
+   "delete": ["*", "du", "da"]
+}
+~~~~
 
 ## Event handler to set or delete user attributes
 
