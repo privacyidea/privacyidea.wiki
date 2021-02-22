@@ -101,7 +101,7 @@ All other attributes ("*"), would only have the allowed values of "1" or "2".
 ## WebUI
 
 In the user view the additional attributes can be set. This could be a list, similar to the list of the tokens of a user.
-I specific values are defined in the policy, then we will have a dropdown.
+If specific values are defined in the policy, then we will have a dropdown.
 
 If the internal attributes are returned in the same way like the userstore attributes, then it is totally transparent for *displaying* the user details. 
 
