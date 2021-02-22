@@ -123,6 +123,18 @@ The endpoint could be ``GET /user/editable_attributes/`` which would return a li
 }
 ~~~~
 
+### How to display things
+
+The keys of the "set" entries:
+
+* If the keys contain a "*" this would mean to allow a text entry field.
+* other keys would mean to preset a drop down box to choose between "attr1" and "attr2".
+
+If "attr1" is selected as key, then a drop down box for "value1" and "value2" has to be displayed.
+
+If "attr2" is selected, a text field has to be displayed for the value.
+  
+
 ## Event handler to set or delete user attributes
 
 A new event handler modules allows to set, modify or delete user attributes.
