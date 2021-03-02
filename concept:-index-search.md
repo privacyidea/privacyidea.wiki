@@ -4,20 +4,32 @@ privacyIDEA should get a searchbar on the dashboard to enable the admins to quic
 For tokens the user would like to not search only by serial, but maybe also by description, some tokeninfo or rollout state - we do not know exactly and implementing this would involve lots of database queries and lots of additional logics within privacyIDEA.
 Users have to be resolved to be searched. Even with quick Resolver connections, this can take unbearingly long. Also the database/server which is responsible for the authentication, should not be busy with processing search queries.
 
-To overcome these issues, privacyIDEA could provide interfaces to one or two search providers like elasticsearch, lucene and others. These index the data of privacyIDEA the admin would like to be able to search for. The index can even run on a different machine than privacyIDEA. However, this brings the risk of searching outdated data.
+To overcome these issues, privacyIDEA could provide interfaces to one or two search providers like elasticsearch, whoosh and others. These index the data of privacyIDEA the admin would like to be able to search for. The index can even run on a different machine than privacyIDEA. However, this brings the risk of searching outdated data.
 
 Keeping the cached index in sync with privacyIDEA can be done with logstash/elasticsearch as explained here https://www.elastic.co/de/blog/how-to-keep-elasticsearch-synchronized-with-a-relational-database-using-logstash
 
-## Key steps
+# The privacyIDEA side
 
+We need to specify the API interface and the lib interface for privacyIDEA. After this, everyone may implement their own search providers (of course we will ship at least a simple MySQL search provider).
+
+## Specification
+
+### REST specification
+
+### lib specification
+
+Analogous to the audit and logging providers we will implement a SearchProvider base class which has a number of methods.
+- search(query, scope=None, deepsearch=False)
+- create_index()
+- update_index()
+
+* define the REST and the lib interface for privacyIDEA
 * Define the index design. How to map data to the index?
 * Write documentation how to setup and sync the indices
 * Implement a search provider framework
 * Implement providers (accessible with SQLAlchemy)
-  * MySQL FULLTEXT INDEX (fallback with limited functionality)
+  * MySQL index
   * elasticsearch
-  * whoosh
-  * lucene
   These providers will hold the interface to query search engines for token, user and policy information
 
 To have a quick search for any kind of data within privacyIDEA, indexing of this data and using a sophisticated would enhance the search speed a lot and at the same time reduces the amount of core code within privacyIDEA.
