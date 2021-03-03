@@ -123,6 +123,11 @@ The endpoint could be ``GET /user/editable_attributes/`` which would return a li
 }
 ~~~~
 
+**SIDE EFFECT: The user information display is currently handled differently for administrator view and user view. The user can only change his 
+password, not his attributes. The user handling is in a complete different controller 
+(the userPasswordController). We would have to duplicate everything, so in a first step we only implement it
+for administrators.**
+
 ### How to display things
 
 The keys of the "set" entries:
