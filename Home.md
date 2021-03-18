@@ -70,4 +70,6 @@ How do we ship privacyIDEA?
 
 [[concept: index search]]
 
+[[concept: stats endpoint for dashboard]]
+
 
