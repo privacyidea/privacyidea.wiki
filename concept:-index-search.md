@@ -115,4 +115,4 @@ The search will be shown as a single search bar. The results will be shown as a 
 
 ## Stats on Dashboard
 
-Since we return a count value for each search type, the 
+Since there are different count values returned for each search type. the /search endpoint can be used to display statistics. To speed up the query, the search endpoint is queried with `counts_only` which prevents the returning of the actual matched objects.
