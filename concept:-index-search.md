@@ -16,6 +16,13 @@ We need to specify the API interface and the lib interface for privacyIDEA. Afte
 
 ### REST specification
 
+~~~~http
+GET https://yourprivacyideaserver/search
+    query=<searchstring, e.g. "serial:S23", "hans" or "serial:TOTP* tokeninfo:software"> (required)
+    deep=<true|false> (optional)
+    searchtypes=<token,user,tokeninfo> (optional)
+~~~~
+
 ### lib specification
 
 Analogous to the audit and logging providers we will implement a SearchProvider base class which has a number of methods.
