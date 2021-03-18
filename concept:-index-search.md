@@ -16,60 +16,33 @@ We need to specify the API interface and the lib interface for privacyIDEA. Afte
 
 ### REST specification
 
+#### Request
+
 ~~~~http
 GET https://yourprivacyideaserver/search
-    query=<searchstring, e.g. "serial:S23", "hans" or "serial:TOTP* tokeninfo:software"> (required)
-    deep=<true|false> (optional)
+    query=<searchstring>, e.g. "serial:S23", "hans" or "serial:TOTP* tokeninfo:software" (required)
     searchtypes=<token,user,tokeninfo> (optional)
+    deep=<true|false> (optional)
+    skip=<token,user,tokeninfo> (optional)
 ~~~~
 
-### lib specification
+- **query** holds the search string but may also contain additional conditions by e.g. `serial:PIS*`. By default, the search call will return once a section got results (early return).
+- **searchtypes** specifies which part(s) of privacyIDEA should be searched. At present this should be either user or serial but may be extended to policies, events and all sorts of documentation. If the searchtype is not given, the search will apply the query everywhere. The search of the different sections happens in the order of element in searchtypes.
+- **deep**: By default, the search call will return once a section got results (early return). If the deep parameter is set, this early return will not happen and all the searchtypes will be searched before returning.
+- **skip**: The specified searchtypes are skipped. This is useful when continuing a search (see early return).
 
-Analogous to the audit and logging providers we will implement a SearchProvider base class which has a number of methods.
-- search(query, scope=None, deepsearch=False)
-- create_index()
-- update_index()
+#### Early return
 
-* define the REST and the lib interface for privacyIDEA
-* Define the index design. How to map data to the index?
-* Write documentation how to setup and sync the indices
-* Implement a search provider framework
-* Implement providers (accessible with SQLAlchemy)
-  * MySQL index
-  * elasticsearch
-  These providers will hold the interface to query search engines for token, user and policy information
+By default the search results are returned once there are matches for a searchtype. The searchtypes that were already searched are returned in the "searched" field. Therefore the search can be continued by issuing another request to /search by passing the returned searchtypes from  "searched" field as the **skip** parameter (those are just skipped by the server).
 
-To have a quick search for any kind of data within privacyIDEA, indexing of this data and using a sophisticated would enhance the search speed a lot and at the same time reduces the amount of core code within privacyIDEA.
-
-## Starting points for the implementation
-
-* One of the most active SQLAlchemy/Flask interfaces to search indexers is [flask-msearch](https://github.com/honmaple/flask-msearch).
-  It can use three backends "simple", whoosh and elasticsearch.
-* Another, not so active interface is [Flask-WhooshAlchemy3](https://github.com/blakev/Flask-WhooshAlchemy3) (not active anymore since 2020)
-* whoosh is an indexer written in python https://github.com/mchaput/whoosh. It stores the index in plain text files.
-* elasticsearch is a powerful search engine, written in Java, developed by elastic https://www.elastic.co/elasticsearch/
-
-## REST endpoint `GET /search`
-
-The endpoint should take parameters 
-* **searchtypes** (list, optional)
-* **query** (string) 
-* **deep** (bool) 
-* _potentially_ **continue** (optional, json)
-
-The **searchtypes** specifies which part(s) of privacyIDEA should be searched. At present this should be either user or serial but may be extended to policies, events and all sorts of documentation. If the searchtype is not given, the search will apply the query everywhere. The search of the different sections happens in the order of element in searchtypes.
-
-### Process the query
-
-The **query** parameter is obvious. It holds the search string but may also contain additional conditions by e.g. `serial:PIS*`. By default, the search call will return once a section got results (early return). The searchtypes that were already searched are returned in the "searched" field. Therefore the search can be continued by issuing another request to /search with the searchtypes from the returned "searched" field (those are just skipped by the server).
 Alternatively: one could issue a new request to /search by giving the full response of the old request as a **continue** parameter. By doing this, privacyIDEA can actually _append_ the new results to the old response.
 The **deep** parameter is used to prevent an early return of the search results. With this parameter, all searchtypes will be processed before the full result is returned.
 
 >> _Are there other possibilities to realize continuous return of results?_
 
-### Return of results
+#### Response
 
-The results will be returned grouped by searchtype. The list of results for each searchtype should have a count value with the number of matches to easily identify if there are matches for this searchtype.
+The results will be returned grouped by searchtype. The list of results for each searchtype has a count value with the number of matches to easily identify if there are matches for this searchtype. Additionally, the processed searchtypes are returned in the value field "searched", e.g.
 
 ```json
         {
@@ -91,6 +64,32 @@ The results will be returned grouped by searchtype. The list of results for each
           }
         }
 ```
+
+### lib specification
+
+Analogous to the audit and logging providers we will implement a SearchProvider base class which has a number of methods.
+- search(query, scope=None, deep=False)
+- create_index()
+- update_index()
+
+* define the REST and the lib interface for privacyIDEA
+* Define the index design. How to map data to the index?
+* Write documentation how to setup and sync the indices
+* Implement a search provider framework
+* Implement providers (accessible with SQLAlchemy)
+  * MySQL index
+  * elasticsearch
+  These providers will hold the interface to query search engines for token, user and policy information
+
+To have a quick search for any kind of data within privacyIDEA, indexing of this data and using a sophisticated would enhance the search speed a lot and at the same time reduces the amount of core code within privacyIDEA.
+
+## Starting points for the implementation
+
+* One of the most active SQLAlchemy/Flask interfaces to search indexers is [flask-msearch](https://github.com/honmaple/flask-msearch).
+  It can use three backends "simple", whoosh and elasticsearch.
+* Another, not so active interface is [Flask-WhooshAlchemy3](https://github.com/blakev/Flask-WhooshAlchemy3) (not active anymore since 2020)
+* whoosh is an indexer written in python https://github.com/mchaput/whoosh. It stores the index in plain text files.
+* elasticsearch is a powerful search engine, written in Java, developed by elastic https://www.elastic.co/elasticsearch/
 
 ### Access restrictions
 
