@@ -12,6 +12,15 @@ Keeping the cached index in sync with privacyIDEA can be done with logstash/elas
 
 We need to specify the API interface and the lib interface for privacyIDEA. After this, everyone may implement their own search providers (of course we will ship at least a simple MySQL search provider).
 
+* define the REST and the lib interface for privacyIDEA
+* Define the index design. How to map data to the index? Most likely the table level is the most suitable.
+* Write documentation how to setup and sync the indices
+* Implement a search provider framework
+* Implement providers (accessible with SQLAlchemy)
+  * MySQL index
+  * elasticsearch
+  These providers will hold the interface to query search engines for token, user and policy information
+
 ## Specification
 
 ### REST specification
@@ -87,17 +96,6 @@ Analogous to the audit and logging providers we will implement a SearchProvider 
 - search(query, scope=None, deep=False)
 - create_index()
 - update_index()
-
-* define the REST and the lib interface for privacyIDEA
-* Define the index design. How to map data to the index?
-* Write documentation how to setup and sync the indices
-* Implement a search provider framework
-* Implement providers (accessible with SQLAlchemy)
-  * MySQL index
-  * elasticsearch
-  These providers will hold the interface to query search engines for token, user and policy information
-
-To have a quick search for any kind of data within privacyIDEA, indexing of this data and using a sophisticated would enhance the search speed a lot and at the same time reduces the amount of core code within privacyIDEA.
 
 ## Starting points for the implementation
 
