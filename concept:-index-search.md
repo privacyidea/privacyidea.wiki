@@ -53,7 +53,7 @@ The **deep** parameter is used to prevent an early return of the search results.
 
 #### Response
 
-If the number of results is too large (say >300 matches or set by policy), only the counts/stats of the results are returned. The potential counts to be returned are discussed in [concept:statistics](https://github.com/privacyidea/privacyidea/wiki/concept%3A-statistics)
+If the number of results is too large (say >300 matches or set by policy), only the counts/stats of the results are returned. The potential counts to be returned are discussed in [[concept: stats endpoint for dashboard]].
 
 The list of results for each searchtype has a counts value with the number of matches to easily identify if there are matches for this searchtype. Additionally, the processed searchtypes are returned in the value field "searched", e.g.
 
@@ -115,4 +115,4 @@ The search will be shown as a single search bar. The results will be shown as a 
 
 ## Stats on Dashboard
 
-Since there are different count values returned for each search type. the /search endpoint can be used to display statistics. To speed up the query, the search endpoint is queried with `counts_only` which prevents the returning of the actual matched objects.
+Since there are different count values returned for each search type. the /search endpoint can be used to display statistics. To speed up the query, the search endpoint is queried with `counts_only` which prevents the returning of the actual matched objects (see [[concept: stats endpoint for dashboard]]).
