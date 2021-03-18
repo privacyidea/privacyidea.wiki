@@ -24,12 +24,14 @@ GET https://yourprivacyideaserver/search
     searchtypes=<token,user,tokeninfo> (optional)
     deep=<true|false> (optional)
     skip=<token,user,tokeninfo> (optional)
+    only_counts=<true|false> (optional)
 ~~~~
 
 - **query** holds the search string but may also contain additional conditions by e.g. `serial:PIS*`. By default, the search call will return once a section got results (early return).
 - **searchtypes** specifies which part(s) of privacyIDEA should be searched. At present this should be either user or serial but may be extended to policies, events and all sorts of documentation. If the searchtype is not given, the search will apply the query everywhere. The search of the different sections happens in the order of element in searchtypes.
 - **deep**: By default, the search call will return once a section got results (early return). If the deep parameter is set, this early return will not happen and all the searchtypes will be searched before returning.
-- **skip**: The specified searchtypes are skipped. This is useful when continuing a search (see early return).
+- **skip**: The specified searchtypes are skipped. This is useful when continuing a search (see early return)
+- **only_counts**: by default, the matched objects and the counts are returned. return optionally specifies if only the counts should be returned.
 
 #### Early return
 
@@ -42,7 +44,9 @@ The **deep** parameter is used to prevent an early return of the search results.
 
 #### Response
 
-The results will be returned grouped by searchtype. The list of results for each searchtype has a count value with the number of matches to easily identify if there are matches for this searchtype. Additionally, the processed searchtypes are returned in the value field "searched", e.g.
+If the number of results is too large (say >300 matches or set by policy), only the counts/stats of the results are returned. The potential counts to be returned are discussed in [concept:statistics](https://github.com/privacyidea/privacyidea/wiki/concept%3A-statistics)
+
+The list of results for each searchtype has a counts value with the number of matches to easily identify if there are matches for this searchtype. Additionally, the processed searchtypes are returned in the value field "searched", e.g.
 
 ```json
         {
@@ -52,13 +56,25 @@ The results will be returned grouped by searchtype. The list of results for each
             "status": true,
             "value": [
               {
-                "searched": ["user"],
+                "searched": ["user", "token"],
                 "user": {
                   "realm1": [{ <user1> }, { <user2> }], 
                   "realm2": [{ <user3> }, { <user4> }],
-                  "count": 4
+                  "counts": {
+                    "total": 4,
+                    "realm1": {"total": 2, ...},
+                    "realm2": {"total": 2, ...},
+                  },
                 },
-                "token": { },
+                "token": { <token1> },
+                  "counts": {
+                    "total": 1,
+                    "tokentype_totp": 1,
+                    "assigned": 1,
+                    "unassigned": 0,
+                    "software": 0,
+                    "hardware": 0,
+                  },
               },
             ],
           }
@@ -98,3 +114,7 @@ Access restrictions by policies would be implemented at the endpoint level. Sinc
 ## Search on Dashboard
 
 The search will be shown as a single search bar. The results will be shown as a list per searchtype (since we need different column names). The result lists will be shown only if there are results and hidden if the search bar is empty.
+
+## Stats on Dashboard
+
+Since we return a count value for each search type, the 
