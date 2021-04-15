@@ -38,10 +38,12 @@ With this page we want to track the conceptual work on that issue.
 
 A possible command structure could be
 
-   pi-manage exporter list # list all registered config sections
-   pi-manage exporter expsth realm resolver event   # Add a list of sections
-   pi-manage exporter all # maybe to export all sections
-   pi-manage importer ...
+~~~shell
+    pi-manage exporter list # list all registered config sections
+    pi-manage exporter expsth realm resolver event   # Add a list of sections
+    pi-manage exporter all # maybe to export all sections
+    pi-manage importer ...
+~~~
 
 The goal is to have only limited commands on the top level!
 
