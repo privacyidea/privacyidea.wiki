@@ -34,5 +34,16 @@ With this page we want to track the conceptual work on that issue.
 - smtp servers
 - HSM
 
+## pi-manage command structure
+
+A possible command structure could be
+
+   pi-manage exporter list # list all registered config sections
+   pi-manage exporter expsth realm resolver event   # Add a list of sections
+   pi-manage exporter all # maybe to export all sections
+   pi-manage importer ...
+
+The goal is to have only limited commands on the top level!
+
 ## Idea
 Since the classes containing the above data are somewhat different the idea would be to introduce a Base-Class or Interface which provides the necessary (virtual) functions `import` and `export`.
