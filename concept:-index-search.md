@@ -1,3 +1,22 @@
+# Use Case considerations
+
+**Which reasons for searching do exist?**
+
+Why do helpdesk users or admins want to search? Which different reasons do exist and in which way would searching be most sensible?
+
+* helpdesk wants to help *now*. What do they search for?
+* admin wants to get an overview. When do they do this? What is the expected output?
+
+**What contents is searched for?**
+
+Do admins search directly for a specific token serial?
+
+Do heldesk users search for a distinct user? In which case? What do they expect to see? Only the user or also e.g. audit entries of the users?
+
+Why do they search for tokentypes or any attributes?
+
+Goal: Identify important use cases to start with. Identify which types or needs for searches do exist and which are performed in the UI and which maybe are performed better with e.g. the token janitor or which results are only supposed to be statistical data...
+
 # Index Search
 
 privacyIDEA should get a searchbar on the dashboard to enable the admins to quickly find information within privacyIDEA. The most prominent types of information are Tokens and Users.
