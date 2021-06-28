@@ -21,5 +21,5 @@ Links:
 - https://nvie.com/posts/better-package-management/
 - https://hynek.me/articles/python-app-deps-2018/
 
-TODO:
-- [ ] Setup testing with up-to-date dependencies.
+Done:
+- [x] Setup testing with up-to-date dependencies (Done with CircleCI).
