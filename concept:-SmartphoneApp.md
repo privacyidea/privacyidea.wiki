@@ -181,7 +181,7 @@ It also can check if the token is in the correct *enrollment state*.
 
 If so, privacyIDEA can run the pluggable function:
 
-   generate_sym_key(PI_component, smartphone_component)
+    generate_sym_key(PI_component, smartphone_component)
 
 with ``PI_component`` generated during the first request and ``smartphone_component`` sent in the second request. 
 
