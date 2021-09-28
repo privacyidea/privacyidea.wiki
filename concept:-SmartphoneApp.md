@@ -129,7 +129,7 @@ So the overall key will combine to:
 
 # API specification
 
-Independent on how the symmetric key will be generated from the smartphone compoanent and the privacyIDEA component, we can already take a look at the API.
+Independent on how the symmetric key will be generated from the smartphone component and the privacyIDEA component, we can already take a look at the API.
 
 We simply assume, that there is a key generation function:
 
@@ -155,12 +155,12 @@ A tokenclass may contain an inditcator, that this token can be enrolled in two s
 
 * Internally the token field ``rollout_state`` would be set to a certain value, indicating that the token is not completely enrolled, yet.
 * The token could also be set to ``disabled``.
-* The ``PH_component`` would be generated and be sent back in the response.
+* The ``PI_component`` would be generated and be sent back in the response.
 
 **Response**:
 
 The ``detail`` section of the response would contain the ``PI_component``.
-If the PI_component is contained in the "otpkey", we probably need an indicator to indicate, that the token is not enrolled, yet.
+If the ``PI_component`` is contained in the "otpkey", we probably need an indicator to indicate, that the token is not enrolled, yet.
 
 ## Enrollment Step 2
 
@@ -168,7 +168,7 @@ The smartphone/token now would generate ``smartphone_component``.
 Let us assume, it displays the component for user input/interaction.
 
 ..note:: 
-  Then privacyIDEA needs to show a second dialog, where the user can enter the smartphone component.
+  Then privacyIDEA needs to show a second dialog, where the user can enter the ``smartphone_component``.
 
 Then the second request would be sent to privacyIDEA:
 
