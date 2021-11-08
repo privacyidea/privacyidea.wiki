@@ -23,10 +23,22 @@ Later versions could support:
 * OCRA
 * Some kind of push/click Authentication
 
+## Changes to PushTokens in version 4.+
+
+Because the Firebase API changed, we are no longer able to configure Firebase at runtime. Instead, the Firebase configuration is 'hard coded' by using the `google-services.json` (for android) and `GoogleService-Info.plist` (for iOS).
+
+What are the consequences for the user?
+1. Users of app version 4.0.0 (or later) will automatically use the included firebase project.
+2. The server can only communicate with the user if it uses the **same** firebase project.
+3. The app will (probably) get a new firebase-token, this must be communicated to the privacyIDEA server (manually?).
+4. Polling (manually and automatically) is not affected by this change.
+
+As a consequence, only servers that have access to the firebase server can push challenges, while polling is unaffected. Old PushTokens should work fine after syncing the app's firebase token with the server.
+
 ## Enrollment process
 
 The enrollment process can be similar to this of the Google Authenticator App.
-We can use an intent which either can be clicked on the smartphone or
+We can use an intent that either can be clicked on the smartphone or
 transported in a QR-Code.
 
 But the QR-Code should contain some more information.
@@ -60,13 +72,13 @@ The App and the backend will create the OTP secret from
 
 The enrollment process and also authentication should be able to perform offline.
 
-In this case a *nonce* is displayed to the user during the enrollment process, which the 
+In this case, a *nonce* is displayed to the user during the enrollment process, which the 
 user needs to enter in the enrollment dialog.
 
 ## Customizable
 
 * The App should have a configurable look and feel.
-* It should be able restrict the number of profiles/tokens e.g. to only one.
+* It should be able to restrict the number of profiles/tokens e.g. to only one.
 * Use Password to protect App or not.
 * [ ] Allow HOTP
 * [ ] Allow TOTP
@@ -112,7 +124,7 @@ Approach (3) from above requires a scheme to generate one part of the token secr
 
 ### Example implementation
 At the moment the default key generation function works like described in 1).
-If the client sends a hex string as client component, the client component will just replace the last part
+If the client sends a hex string as a client component, the client component will just replace the last part
 of the OTP key. 
 
 E.g. the server generates the hex string:
@@ -151,7 +163,7 @@ The ``phone_compnent`` would be sent in the second enrollment request from the p
 Usually the tokentype ``type`` would define, that this is a two step enrollment or we could add a parameter ``2step=1`` to indicate this.
 In case we have a normal TOTP Smartphone token, we might want to avoid another tokentype... ...maybe. As everything else behaves just the same.
 
-A tokenclass may contain an inditcator, that this token can be enrolled in two steps. (similar to self.mode)
+A tokenclass may contain an indicator, that this token can be enrolled in two steps. (similar to self.mode)
 
 * Internally the token field ``rollout_state`` would be set to a certain value, indicating that the token is not completely enrolled, yet.
 * The token could also be set to ``disabled``.
