@@ -191,6 +191,7 @@ POST https://privacyideaserver/validate/check
      decline=1
 ~~~~
 
+The challenge is deleted from the challenge table.
 
 
 ## Polling Endpoint for Application
