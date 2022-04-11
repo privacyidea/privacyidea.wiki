@@ -157,7 +157,9 @@ The signature is in Base32 format and the signed string is built like:
 
      {nonce}|{url}|{serial}|{question}|{title}|{sslverify}
 
-### Smartphone response
+### Smartphone response 
+
+#### Accept
 
 If the authentication request is allowed on the smartphone and the signature of the request is valid, the smartphone builds a response for the privacyIDEA Server. The signature is created for the following string:
 
@@ -171,6 +173,25 @@ POST https://privacyideaserver/validate/check
      serial=<serial>
      signature=<signature>
 ~~~~
+
+#### Decline
+
+If the authentication request is declined on the smartphone, the smartphone builds a response for the privacyIDEA server.
+The signature is created for the following string:
+
+    {nonce}|{serial}|decline
+
+The complete response looks like this:
+
+~~~~http
+POST https://privacyideaserver/validate/check
+     nonce=<nonce_from_request>
+     serial=<serial>
+     signature=<signature>
+     decline=1
+~~~~
+
+
 
 ## Polling Endpoint for Application
 
