@@ -168,7 +168,7 @@ If the authentication request is allowed on the smartphone and the signature of 
 The complete response looks like this:
 
 ~~~~http
-POST https://privacyideaserver/validate/check
+POST https://privacyideaserver/ttype/push
      nonce=<nonce_from_request>
      serial=<serial>
      signature=<signature>
@@ -184,7 +184,7 @@ The signature is created for the following string:
 The complete response looks like this:
 
 ~~~~http
-POST https://privacyideaserver/validate/check
+POST https://privacyideaserver/ttype/push
      nonce=<nonce_from_request>
      serial=<serial>
      signature=<signature>
