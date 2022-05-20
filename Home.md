@@ -72,4 +72,6 @@ How do we ship privacyIDEA?
 
 [[concept: stats endpoint for dashboard]]
 
+[[concept: LDAP resolver with Kerberos auth]] 
+
 
