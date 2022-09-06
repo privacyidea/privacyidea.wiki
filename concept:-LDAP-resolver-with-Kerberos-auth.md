@@ -1,8 +1,6 @@
-Using Kerberos Authentication in LDAP-Resolver ([#770](../issues/770))
-======================================================================
+# Using Kerberos Authentication in LDAP-Resolver ([#770](../issues/770))
 
-Setting up the machine with Kerberos
-------------------------------------
+## Setting up the machine with Kerberos
 
 This was done using Ubuntu 22.04, YMMV
 
@@ -57,11 +55,17 @@ This was done using Ubuntu 22.04, YMMV
       - `$ klist` should then show a valid tgt
    - The keytab file should have only read/write permissions for the user. Make sure it is readable by the privacyidea/webserver user.
 
-Setting up privacyIDEA
-----------------------
+## Setting up privacyIDEA
+After installing privacyIDEA You need to add the [`gssapi`](https://pypi.org/project/gssapi/) package to the virtual environment:
+```
+root@ubuntu2204:~# source /opt/privacyidea/bin/activate
+(privacyidea) root@ubuntu2204:~# pip install gssapi
+```
+> **Note**: There is currently no `gssapi` wheel package for Linux which means that it needs to be compiled locally. The following packages are needed to build it: `libkrb5-dev`, `python3-dev` and `gcc`
 
-Implementation:
----------------
+
+# Implementation:
+
 There are actually two different processes involved:
 1. The Service Account which is required to query the AD needs to be authenticated (LDAP Bind)
 2. We need to check the users password somehow in case the `otppin=userstore` policy is set (and for login at the WebUI)
