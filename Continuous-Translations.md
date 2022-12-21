@@ -1,0 +1,1 @@
+How we do translations, how we want to do translations
