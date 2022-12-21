@@ -17,6 +17,8 @@ If you are looking for other information, please go here:
 
 [[Python3 migration| Python3]]
 
+[[Continuous Translations]]
+
 # Tests
 
 Testing of the Database Layer, the Libraries and the REST API happens here:
