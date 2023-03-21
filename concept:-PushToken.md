@@ -1,3 +1,6 @@
+# Firebase changes
+Firebase is now included in the app, the parameters are not in the QR code anymore and the Firebase project that is used can not be changed.
+
 # Rollout Key URI
 
 The creation of the push token is triggered by ``/token/init``.
