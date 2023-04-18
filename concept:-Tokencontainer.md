@@ -1,0 +1,1 @@
+Concept for nested token types / token container as described in [#1291](https://github.com/privacyidea/privacyidea/issues/1291)
