@@ -1,10 +1,20 @@
 # Concept for nested token types ([#1291](https://github.com/privacyidea/privacyidea/issues/1291))
 
+## Why token-container?
+In order to model the physical token representation correctly we need to be able to bundle token together in a container, e.g.
+- A YubiKey contains several individual tokens (x509 certs, HOTP-Token, SSH-Key, ...)
+- A mobile phone contains several token in an App (HOTP, TOTP, Push, ...)
+
+Several objectives can be achieved by grouping token together:
+- Mark all grouped token as "lost" if the YubiKey is lost.
+- Require a PIN/FaceID for all token in the App
+
+To be able to handle these containers we need to implement some kind of representation of the container.
+
 ## Ideas
-### Why token-container?
 - group tokens / token-types together
 - physically connected tokens (One Yubikey contains x509 certs, HOTP-Token, SSH-Key)
-- 
+- nested container: 
 
 ### Outlook
 - PI should be able to set the PIN/PUK/Admin-PIN of a SmartCard (i.e. through the Yubikey enrollment client)
