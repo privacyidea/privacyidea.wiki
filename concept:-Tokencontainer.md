@@ -14,19 +14,23 @@ To be able to handle these containers we need to implement some kind of represen
 ## Ideas
 - group tokens / token-types together
 - physically connected tokens (One Yubikey contains x509 certs, HOTP-Token, SSH-Key)
-- nested container: 
-
-### Outlook
 - PI should be able to set the PIN/PUK/Admin-PIN of a SmartCard (i.e. through the Yubikey enrollment client)
+- nested container: 
+  ![photo_2023-04-18_11-40-25](https://user-images.githubusercontent.com/37443810/233979629-991f0f76-d4ba-45ff-bc08-c53816ea9d1d.jpg)
+
  
 ## Implementation ideas
 - loosely coupled: each token can have a tag or container-id (like tokengroups)
+
+  Pros:
   - easy to implement (just an additional column in the token table, maybe an additional tokencontainer table) 
   - all tokens still work individually like before
   - tokens in a container can still be assigned to different people
 
-  - no container specific functionality (the tokencontainer table could include the container type)
-  - no assignment of the container to a specific person
+  Cons:
+  - no container specific functionality (the tokencontainer table could include the container type for specific handling)
+  - no assignment of the container to a specific person (each token is assigned individually -> [#3124](https://github.com/privacyidea/privacyidea/issues/3124))
+  - no multiple level of nested tokens
 
 - token-container inherits from tokenclass
   - all token-specific functionality can be used with the container as well (must be implemented accordingly)
@@ -34,4 +38,7 @@ To be able to handle these containers we need to implement some kind of represen
     - validate with a specific token (type) in the container
     - mark all tokens in the container as lost
   - similar to the 4-eyes-token/remote-token
-  - the container knows its tokens, no need to back-reference the individual token to the container (might com in handy anyway)
+  - the container knows its tokens, no need to back-reference the individual token to the container (might come in handy anyway)
+
+- token-container as a separate class
+  - easier implementation of multiple levels of nested tokens
