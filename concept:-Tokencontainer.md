@@ -12,6 +12,12 @@ Several objectives can be achieved by grouping token together:
 To be able to handle these containers we need to implement some kind of representation of the container.
 
 ## Ideas
+- Naming:
+  - tokencontainer or containertoken?
+  - tokendevice
+  - tokenreceptacle (Sammelgefäß)
+  - token-bin, token-ring (!IBM), token-chain, token-box, token-repository or token-keyring
+  - token-pile, token-stack (stacked tokens), token-batch or token-pack
 - group tokens / token-types together
 - physically connected tokens (One Yubikey contains x509 certs, HOTP-Token, SSH-Key)
 - PI should be able to set the PIN/PUK/Admin-PIN of a SmartCard (i.e. through the Yubikey enrollment client)
