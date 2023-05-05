@@ -7,7 +7,7 @@ In order to model the physical token representation correctly we need to be able
 
 Several objectives can be achieved by grouping token together:
 - Mark all grouped token as "lost" if the YubiKey is lost.
-- Require a PIN/FaceID for all token in the App
+- Require a PIN/FaceID for all token in the App i.e. for opening the App itself (PIN for each individual token already possible)
 
 To be able to handle these containers we need to implement some kind of representation of the container.
 
