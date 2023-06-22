@@ -48,3 +48,28 @@ To be able to handle these containers we need to implement some kind of represen
 
 - token-container as a separate class
   - easier implementation of multiple levels of nested tokens
+
+## API
+What functionality should the API provide?
+- `GET /tokencontainer`
+  - parameter:
+    - user
+    - container-type
+    - id/serial (to be similar to the `/token` endpoint)
+    - ...
+  - returns:
+    - list of tokencontainer instances
+      - id
+      - type of container (class)
+      - user of container
+      - list of contained tokens
+- `GET /tokencontainer/{id}`
+  - returns
+    - user
+    - type / class
+    - list of contained token
+- `POST /tokncontainer/init`
+  - parameter:
+    - class
+    - list of token-serials to add?
+- `DELETE /tokencontainer/{id}`
