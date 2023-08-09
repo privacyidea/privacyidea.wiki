@@ -76,5 +76,7 @@ How do we ship privacyIDEA?
 
 [[concept: Tokencontainer]]
 
+[[concept: extended conditions]]
+
 
 
