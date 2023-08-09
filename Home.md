@@ -15,8 +15,6 @@ If you are looking for other information, please go here:
 
 [[GitHub Labels]]
 
-[[Python3 migration| Python3]]
-
 [[Continuous Translations]]
 
 # Tests
@@ -38,7 +36,7 @@ How do we ship privacyIDEA?
 
 # Concepts
 
-[[news]]
+[[concept: news]]
 
 [[concept: certificates]]
 
