@@ -1,7 +1,7 @@
 # Scrips
 ## pi-manage
-## privacyidea-get-serial @plettich
-## privacyidea-get-unused-tokens @cornelinux
+## privacyidea-get-serial
+## privacyidea-get-unused-tokens
 ## privacyidea-standalone
 ## privacyidea-token-janitor
 ### fetchers of the token janitor
