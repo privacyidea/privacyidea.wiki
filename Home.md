@@ -76,6 +76,8 @@ How do we ship privacyIDEA?
 
 [[concept: Tokencontainer]]
 
+[[concept: Migrate to click framework]]
+
 [[concept: extended conditions]]
 
 
