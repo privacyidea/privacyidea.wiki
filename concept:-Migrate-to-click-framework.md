@@ -1,3 +1,5 @@
+Migrate scripts and tools to click (https://github.com/privacyidea/privacyidea/issues/2498)
+
 # Scrips
 ## pi-manage
 ## privacyidea-get-serial
