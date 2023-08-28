@@ -36,5 +36,33 @@ orphaned | Whether the token is an orphaned token. Set to 1
 b32 | In case of exporting found tokens to CSV the seed is written base32 encoded instead of hex.
 chunksize | Read tokens from the database in smaller chunks to perform operations.
 
+```
+pi-token-manager [--chunksize] find|loadtoken|updatetoken [match parameter] action [action parameter]
+```
+Actions:
+- list (default)
+- edit
+  - disable
+  - delete
+  - unassign
+  - mark?
+  - tokenrealms
+    - positional: realm
+    - options: exists?
+  - description
+    - positional: "description"
+  - tokeninfo
+    - positional: key1:value 1, key2:value2
+
+Match options:
+- orphaned (bool)
+- active (bool)
+- assigned (bool)
+- tokentype (str)
+- description (regexp)
+- serial (regexp)
+- tokeninfo...
+- tokenattribute...
+
 ## privacyidea-usercache-cleanup
 ## privacyidea-cron
