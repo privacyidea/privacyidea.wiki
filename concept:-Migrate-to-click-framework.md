@@ -5,7 +5,7 @@
 ## privacyidea-standalone
 ## privacyidea-token-janitor
 ### fetchers of the token janitor
-set-description | set a new description 
+parameter | description 
 -- | --
 set-tokeninfo-key | set a new tokeninfo-key
 tokeninfo-value-before | Interpret tokeninfo values as datetimes, match only if they occur before the given ISO 8601 datetime
@@ -36,7 +36,7 @@ orphaned | Whether the token is an orphaned token. Set to 1
 b32 | In case of exporting found tokens to CSV the seed is written base32 encoded instead of hex.
 chunksize | Read tokens from the database in smaller chunks to perform operations.
 
-
+### Structure
 ```
 pi-token-manager [--chunksize] find|loadtoken|updatetoken [match parameter] action [action parameter]
 ```
