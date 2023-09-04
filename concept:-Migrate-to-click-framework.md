@@ -68,5 +68,10 @@ Match options:
 - tokeninfo...
 - tokenattribute...
 
+### Examples
+```
+pi-token-janitor find --tokeninfo "! <name1>" --tokeninfo "<name2> == <value2>"
+```
+
 ## privacyidea-usercache-cleanup
 ## privacyidea-cron
