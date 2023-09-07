@@ -45,6 +45,7 @@ pi-token-manager [--chunksize] find|loadtoken|updatetoken [match parameter] acti
 ```
 Actions:
 - list (default)
+- export
 - edit
   - disable
   - delete
