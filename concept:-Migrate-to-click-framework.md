@@ -41,7 +41,7 @@ chunksize | Read tokens from the database in smaller chunks to perform operation
 
 ### Structure
 ```
-pi-token-manager [--chunksize] find|loadtoken|updatetoken [match parameter] action [action parameter]
+pi-token-janitor [--chunksize] find|loadtoken|updatetoken [match parameter] action [action parameter]
 ```
 Actions:
 - list (default)
