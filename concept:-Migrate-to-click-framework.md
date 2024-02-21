@@ -2,6 +2,20 @@ Migrate scripts and tools to click (https://github.com/privacyidea/privacyidea/i
 
 # Scrips
 ## pi-manage
+### Structure
+`pi-manage` now uses several sub-commands to clean up the main command level:
+- `admin`
+- `api`
+- `audit`
+- `backup`
+- `config`: Runtime configuration: `authcache`, `ca`, `event`, `export`, `hsm`, `import`, `policy`, `realm`, `resolver`
+- `db`: Alembic migration
+- `routes`: Flasks  list of available routes (new)
+- `run`: Flasks `runserver` command
+- `setup`: Setup privacyIDEA: `create_audit_keys`, `create_enckey`, `create_pgp_keys`, `create_tables`, `drop_tables`, `encrypt_enckey`
+- `shell`: Flasks shell
+All commands are still available from the main level (and still visible with `-h`).
+
 ## privacyidea-get-serial
 ## privacyidea-get-unused-tokens
 ## privacyidea-standalone
