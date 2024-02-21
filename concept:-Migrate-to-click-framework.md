@@ -16,6 +16,17 @@ Migrate scripts and tools to click (https://github.com/privacyidea/privacyidea/i
 - `shell`: Flasks shell
 All commands are still available from the main level (and still visible with `-h`).
 
+Not implemented (yet):
+- `token`
+- `test`
+- `validate`
+- `profile`
+
+### TODO
+- hide commands from main level and mark them as deprecated
+- create a completion file
+- update documentation to use the new structure
+
 ## privacyidea-get-serial
 ## privacyidea-get-unused-tokens
 ## privacyidea-standalone
