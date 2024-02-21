@@ -26,6 +26,7 @@ Not implemented (yet):
 - hide commands from main level and mark them as deprecated
 - create a completion file
 - update documentation to use the new structure
+- remove logging info from default output
 
 ## privacyidea-get-serial
 ## privacyidea-get-unused-tokens
