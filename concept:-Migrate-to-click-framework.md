@@ -1,6 +1,6 @@
 Migrate scripts and tools to click (https://github.com/privacyidea/privacyidea/issues/2498)
 
-# Scrips
+# Scripts
 ## pi-manage
 ### Structure
 `pi-manage` now uses several sub-commands to clean up the main command level:
