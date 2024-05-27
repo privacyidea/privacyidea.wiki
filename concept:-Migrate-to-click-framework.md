@@ -14,19 +14,52 @@ Migrate scripts and tools to click (https://github.com/privacyidea/privacyidea/i
 - `run`: Flasks `runserver` command
 - `setup`: Setup privacyIDEA: `create_audit_keys`, `create_enckey`, `create_pgp_keys`, `create_tables`, `drop_tables`, `encrypt_enckey`
 - `shell`: Flasks shell
+- `token`: import tokens (this should probably be moved to the token-janitor)
+
 All commands are still available from the main level (and still visible with `-h`).
 
-Not implemented (yet):
-- `token`
-- `test`
-- `validate`
-- `profile`
+Changes of the commands:
+- `pi-manage admin add`: Option `-p` removed for passing a password, only
+  `--password` is allowed now (if not given, the user will be prompted)
+- `pi-manage admin change`: Option `-p/--password_prompt` changed to `--password`
+- `pi-manage backup create`: Option `--conf_dir` changed to `--config_dir`
+- `pi-manage backup create`: Option `--radius_directory` changed to `--radius_dir`
+- `pi-manage realm` moved to `pi-manage config realm`
+- `pi-manage resolver` moved to `pi-manage config resolver`
+- `pi-manage policy` moved to `pi-manage config policy`
+- `pi-manage policy p_export/p_import` removed
+- `pi-manage event` moved to `pi-manage config event`
+- `pi-manage event e_export/e_import` removed
+- `pi-manage ca` moved to `pi-manage config ca`
+- `pi-manage audit rotate_audit` renamed to `pi-manage audit rotate`
+- `pi-manage authcache` moved to `pi-manage config authcache`
+- `pi-manage hsm` moved to `pi-manage config hsm`
+- `pi-manage config import` replaced by `pi-manage config importer` (with corresponding changes of parameters)
+- `pi-manage config export` replaced by `pi-manage config exporter` (with corresponding changes of parameters)
+- `pi-manage test` removed
+- `pi-manage encrypt_enckey` moved to `pi-manage setup encrypt_enckey`
+- `pi-manage setup encrypt_enckey` now has additional options `--outfile` and `--password`
+- `pi-manage create_enckey` moved to `pi-manage setup create_enckey`
+- `pi-manage create_pgp_keys` moved to `pi-manage setup create_pgp_keys`
+- `pi-manage create_audit_keys` moved to `pi-manage setup create_audit_keys`
+- `pi-manage createdb` removed (superseded by `pi-manage setup create_tables`)
+- `pi-manage setup create_tables` no stamps the database by default. Use `--no-stamp` to disable this
+- `pi-manage dropdb` removed (superseded by `pi-manage setup drop_tables`)
+- `pi-manage validate` removed
+- `pi-manage profile` removed
+
+Not implemented:
+- `test`: run the test suite. Useful only for developers, currently broken anyway
+- `validate`: run an internal `/validate/check` request (was this used by anyone?)
+- `profile`: run the debug server in profiling mode. Useful only for developers.
+
+Since we now use the `entry_point` functionality, we could add some developer functionality to the `pi-manage` command in the root directory.
 
 ### TODO
 - hide commands from main level and mark them as deprecated
 - create a completion file
 - update documentation to use the new structure
-- remove logging info from default output
+- remove logging info from default output but keep the information about the `pi.cfg` file which was used.
 
 ## privacyidea-get-serial
 ## privacyidea-get-unused-tokens
