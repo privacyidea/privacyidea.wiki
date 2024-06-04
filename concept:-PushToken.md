@@ -155,8 +155,6 @@ The body consists of key-value pairs. The keys are the following:
 5. title
 6. sslverify
 7. signature
-8. require_presence (optional)
-9. version (optional)
 
 The signature is in Base32 format and the signed string is built like:
 
@@ -165,7 +163,12 @@ The signature is in Base32 format and the signed string is built like:
 
 #### Require Presence
 
-If an Authentication requires Presence, the body contains the following additional key-pairs
+If an Authentication requires Presence, the body contains the following additional keys:
+
+8. require_presence (optional)
+9. version (optional)
+
+The Key-Pairs will look like this:
 ```
 {...
   "require_presence":  "{string of available options separated by ','}",
