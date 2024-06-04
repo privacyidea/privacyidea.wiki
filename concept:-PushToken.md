@@ -155,14 +155,31 @@ The body consists of key-value pairs. The keys are the following:
 5. title
 6. sslverify
 7. signature
+8. require_presence (optional)
+9. version (optional)
 
 The signature is in Base32 format and the signed string is built like:
 
      {nonce}|{url}|{serial}|{question}|{title}|{sslverify}
 
-### Smartphone response 
 
-#### Accept
+#### Require Presence
+
+If an Authentication requires Presence, the body contains the following additional key-pairs
+```
+{...
+  "require_presence":  "{string of available options separated by ','}",
+  "version": "2"
+}
+```
+and the signed string is built like instead:
+
+     {nonce}|{url}|{serial}|{question}|{title}|{sslverify}[|{string of available options separated by ','}]
+
+
+## Smartphone response 
+
+### Accept
 
 If the authentication request is allowed on the smartphone and the signature of the request is valid, the smartphone builds a response for the privacyIDEA Server. The signature is created for the following string:
 
@@ -175,6 +192,21 @@ POST https://privacyideaserver/ttype/push
      nonce=<nonce_from_request>
      serial=<serial>
      signature=<signature>
+~~~~
+
+#### Require Presence
+If the Authentication Requires Presence, The signature is created for the following string:
+
+     {nonce}|{serial}|{answer}
+
+The complete response looks like this:
+
+~~~~http
+POST https://privacyideaserver/ttype/push
+     nonce=<nonce_from_request>
+     serial=<serial>
+     signature=<signature>
+     presence_answer=<answer>
 ~~~~
 
 #### Decline
@@ -195,6 +227,8 @@ POST https://privacyideaserver/ttype/push
 ~~~~
 
 The challenge is deleted from the challenge table.
+
+
 
 
 ## Polling Endpoint for Application
