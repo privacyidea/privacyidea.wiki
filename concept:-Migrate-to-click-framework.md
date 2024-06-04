@@ -16,9 +16,9 @@ Migrate scripts and tools to click (https://github.com/privacyidea/privacyidea/i
 - `shell`: Flasks shell
 - `token`: import tokens (this should probably be moved to the token-janitor)
 
-All commands are still available from the main level (and still visible with `-h`).
+All moved commands are still available from their original location but marked as deprecated and not visible with `-h/--help`.
 
-Changes of the commands:
+#### Changes of the commands:
 - `pi-manage admin add`: Option `-p` removed for passing a password, only
   `--password` is allowed now (if not given, the user will be prompted)
 - `pi-manage admin change`: Option `-p/--password_prompt` changed to `--password`
