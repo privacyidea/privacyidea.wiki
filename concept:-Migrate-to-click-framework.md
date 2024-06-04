@@ -43,7 +43,7 @@ Changes of the commands:
 - `pi-manage create_pgp_keys` moved to `pi-manage setup create_pgp_keys`
 - `pi-manage create_audit_keys` moved to `pi-manage setup create_audit_keys`
 - `pi-manage createdb` removed (superseded by `pi-manage setup create_tables`)
-- `pi-manage setup create_tables` no stamps the database by default. Use `--no-stamp` to disable this
+- `pi-manage setup create_tables` now stamps the database by default. Use `-n/--no-stamp` to disable this
 - `pi-manage dropdb` removed (superseded by `pi-manage setup drop_tables`)
 - `pi-manage validate` removed
 - `pi-manage profile` removed
