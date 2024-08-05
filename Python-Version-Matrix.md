@@ -11,5 +11,6 @@ OS / Python | Python 2.7 | Python 3.5 | Python 3.6 | Python 3.7 | Python 3.8 | P
 **Centos 8.3**     | + |  | + <sup>(as python3)</sup> |  | + <sup>(as python3.8)</sup> |  |  |  |
 **Debian 10**      | * |  |  | + <sup>(as python3)</sup> |  |  |  |  |
 **Debian 11**      | + |  |  |  |  | * <sup>(as python3)</sup> |  |  |
+**Debian 12.4**    |   |  |  |  |  |  |  | * |
 
 <sup>**\***: default version; **+**: optional version</sup>
