@@ -8,3 +8,4 @@ OS / Database | MySQL | MariaDB | PostgreSQL | Galera
 **Ubuntu 24.04**   | 8.0.36 | 10.11.7 | 16 |
 **Centos 7.8**     | | | |
 **Centos 8.3**     | | | |
+**Debian 12.4**    | | 10.11.6 | 15 |
