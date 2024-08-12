@@ -133,6 +133,7 @@ Match options:
 > This should be easy to achieve if we just have to fix an order for the and's and or's. In the current state, all find options are connected with and. If we say the form of the find part should be (a1 and a2 and a3...) or (b1 and b2...)... we can run _get_tokenlist with for with the ones of the a's and ones for the b's and then combine the lists.
 > If we don't fix an order. The user must use braces for clarity
 - tokenowner filter. (So we get only tokens assigned to a specific user)
+- We can integrate the get_unused_tokens script to the token janitor.
 
 ### Examples
 ```
