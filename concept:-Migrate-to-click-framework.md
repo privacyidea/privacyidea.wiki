@@ -125,8 +125,10 @@ Match options:
 - tokentype (str)
 - description (regexp)
 - serial (regexp)
-- tokeninfo...
-- tokenattribute...
+- tokeninfo (regexp)
+- tokenattribute (regexp)
+- tokeninfokey ?
+- last_auth
 
 ### Ideas for new functions
 - We can add 'and' and 'or' relations to the find option.
