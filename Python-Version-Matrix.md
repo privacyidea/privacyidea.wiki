@@ -9,7 +9,7 @@ OS / Python | Python 2.7 | Python 3.5 | Python 3.6 | Python 3.7 | Python 3.8 | P
 **Ubuntu 24.04**   |   |  |  |  |  |  |  |  | * <sup>(as python3)</sup>
 **Centos 7.8**     | * |  | + <sup>(as python3)</sup> |  |  |  |  |  |
 **Centos 8.3**     | + |  | + <sup>(as python3)</sup> |  | + <sup>(as python3.8)</sup> |  |  |  |
-**RHEL 9**         |   |  |  |  |  | * |   | + <sup>(as python3.11)</sup> |
+**RHEL 9**         |   |  |  |  |  | * |   | + <sup>(as python3.11)</sup> | + <sup>(as python3.12)</sup>
 **Debian 10**      | * |  |  | + <sup>(as python3)</sup> |  |  |  |  |
 **Debian 11**      | + |  |  |  |  | * <sup>(as python3)</sup> |  |  |
 **Debian 12.4**    |   |  |  |  |  |  |  | * |
