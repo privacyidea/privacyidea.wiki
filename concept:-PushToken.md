@@ -211,7 +211,7 @@ POST https://privacyideaserver/ttype/push
      signature=<signature>
      presence_answer=<answer>
 ~~~~
-
+NOTE: As of privacyIDEA 3.10.2, the nonce parameter is not required any more.
 #### Decline
 
 If the authentication request is declined on the smartphone, the smartphone builds a response for the privacyIDEA server.
