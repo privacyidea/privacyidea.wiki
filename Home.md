@@ -17,6 +17,8 @@ If you are looking for other information, please go here:
 
 [[Continuous Translations]]
 
+[[Releases]]
+
 # Tests
 
 Testing of the Database Layer, the Libraries and the REST API happens here:
