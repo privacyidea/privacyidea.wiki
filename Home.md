@@ -83,7 +83,3 @@ How do we ship privacyIDEA?
 
 [[concept: extended conditions]]
 
-[[concept: Deploy directory]]
-
-
-
