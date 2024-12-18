@@ -34,4 +34,5 @@ If an auth_max_fail policy is defined, maybe the original failcounter should not
 
 Thus - if you disable the auth_max_fail policy again - you can go on with the existing failcounter values.
 
-Tracking issues: ![](https://img.shields.io/github/labels/privacyidea/privacyidea/Topic%3A%20Pre-Authentication?link=https%3A%2F%2Fgithub.com%2Fprivacyidea%2Fprivacyidea%2Flabels%2FTopic%253A%2520Pre-Authentication)
+Tracking issues: ![](https://img.shields.io/github/labels/privacyidea/privacyidea/Topic%3A%20Pre-Authentication)
+
