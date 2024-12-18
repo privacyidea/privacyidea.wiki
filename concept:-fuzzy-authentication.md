@@ -1,5 +1,7 @@
 # Fuzzy authentication
 
+Tracking issues: ![](https://img.shields.io/github/labels/privacyidea/privacyidea/Topic%3A%20Pre-Authentication)
+
 fuzzy authentication could take into account some "AI" and evaluate factors like
 
 * the IP address
