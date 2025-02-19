@@ -4,7 +4,7 @@ OS / Python | Python 2.7 | Python 3.5 | Python 3.6 | Python 3.7 | Python 3.8 | P
 ------------|:----------:|:----------:|:----------:|:----------:|:----------:|:----------:|:-----------:|:-----------:|:-----------:
 **Ubuntu 16.04.7** | * | * <sup>(as python3)</sup> |  |  |  |  |  |  |
 **Ubuntu 18.04.5** | + |  | * <sup>(as python3)</sup> | + |  |  |  |  |
-**Ubuntu 20.04.1** | + |  |  |  | * <sup>(as python3)</sup> | * <sup>(as python3.9)</sup> |  |  |
+**Ubuntu 20.04.1** | + |  |  |  | * <sup>(as python3)</sup> | + <sup>(as python3.9)</sup> |  |  |
 **Ubuntu 22.04.03**| + <sup>(as python2)</sup> |  |  |  |  |  | * <sup>(as python3)</sup> | + |
 **Ubuntu 24.04**   |   |  |  |  |  |  |  |  | * <sup>(as python3)</sup>
 **Centos 7.8**     | * |  | + <sup>(as python3)</sup> |  |  |  |  |  |
