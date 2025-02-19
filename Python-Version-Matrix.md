@@ -14,6 +14,6 @@ OS / Python | Python 2.7 | Python 3.5 | Python 3.6 | Python 3.7 | Python 3.8 | P
 **Debian 11**      | + |  |  |  |  | * <sup>(as python3)</sup> |  |  |
 **Debian 12.4**    |   |  |  |  |  |  |  | * |
 
-<sup>**\***: default version; **+**: optional version</sup>
+<sup>**\***: default version; **+**: optional version (possibly without `mod_wsgi`</sup>
 
 Python release cycle: https://devguide.python.org/versions/
