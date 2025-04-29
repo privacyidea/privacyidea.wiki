@@ -22,8 +22,9 @@ Do the release:
 
 After the Release:
 ==================
-1. Create a new branch for the release where all the bug-fixes will be based from
-2. In the master branch:
+1. (major/minor update) Create a new branch for the release where all the bug-fixes will be based from
+2. (path update) Merge changes from release branch into master
+3. In the master branch:
   * Check if we need to add/remove supported Python versions (in `setup.py` and `python.yaml` workflow. See also [[Python Version Matrix]])
   * Update all requirements to the latest versions (Note `ldap3`, `PyOpenSSL`, `SQLAlchemy` and `cryptography`)
 
