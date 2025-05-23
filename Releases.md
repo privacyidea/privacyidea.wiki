@@ -34,3 +34,7 @@ After the Release:
     * `pip-compile -U --allow-unsafe --extra=doc --generate-hashes --output-file=doc/requirements.txt`
 
   * Update WebUI components (currently stuck with AngularJS but working on it. We probably need to compile TypeScript stuff for the new WebUI)
+
+Patch Releases:
+---------------
+1. TODO
