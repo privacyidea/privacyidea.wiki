@@ -38,6 +38,8 @@ https://github.com/privacyidea/privacyidea/tree/master/tests
 
 How do we ship privacyIDEA?
 
+[[privacyIDEA Tools]]
+
 * [[Python Version Matrix]]
 * [[Database Version Matrix]]
 
