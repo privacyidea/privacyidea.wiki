@@ -9,3 +9,5 @@ OS / Database | MySQL | MariaDB | PostgreSQL | Galera
 **Centos 7.8**     | | | |
 **Centos 8.3**     | | | |
 **Debian 12.4**    | | 10.11.6 | 15 |
+
+Ubuntu lifecycle: https://ubuntu.com/about/release-cycle
