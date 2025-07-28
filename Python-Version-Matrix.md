@@ -1,7 +1,7 @@
 Which OS uses which Python version (last updated: 13.01.21):
 
-OS / Python | Python 2.7 | Python 3.5 | Python 3.6 | Python 3.7 | Python 3.8 | Python 3.9 | Python 3.10 | Python 3.11 | Python 3.12
-------------|:----------:|:----------:|:----------:|:----------:|:----------:|:----------:|:-----------:|:-----------:|:-----------:
+OS / Python | Python 2.7 | Python 3.5 | Python 3.6 | Python 3.7 | Python 3.8 | Python 3.9 | Python 3.10 | Python 3.11 | Python 3.12 | Python 3.13
+------------|:----------:|:----------:|:----------:|:----------:|:----------:|:----------:|:-----------:|:-----------:|:-----------:|:------------:
 **Ubuntu 16.04.7** | * | * <sup>(as python3)</sup> |  |  |  |  |  |  |
 **Ubuntu 18.04.5** | + |  | * <sup>(as python3)</sup> | + |  |  |  |  |
 **Ubuntu 20.04.1** | + |  |  |  | * <sup>(as python3)</sup> | + <sup>(as python3.9)</sup> |  |  |
