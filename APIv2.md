@@ -1,4 +1,5 @@
 # Collection of Notes regarding API v2
+* Use API versioning!
 
 ## New API endpoints
 
