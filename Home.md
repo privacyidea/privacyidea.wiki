@@ -25,6 +25,8 @@ If you are looking for other information, please go here:
 
 [[Licenses]]
 
+[[ APIv2 ]]
+
 # Tests
 
 Testing of the Database Layer, the Libraries and the REST API happens here:
