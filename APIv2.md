@@ -2,7 +2,8 @@
 * Use API versioning!
 
 ## New API endpoints
-
+- Management endpoints can do operations on a collection, e.g. unassign/delete a number of tokens by their serial.
+ The return value should look like this `{"count_deleted": 5, "failed": [serial1], "unauthorized":[]}`
 ## Changes to old API endpoints
 - Results gathered from multiple resolvers/realms should be grouped to allow i.e. to notify about failing resolvers without failing the complete request
 - The transaction id (state) should be a `UUID(4)`, possibly with a prefix to avoid extra lookups
