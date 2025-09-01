@@ -9,5 +9,7 @@
 - The transaction id (state) should be a `UUID(4)`, possibly with a prefix to avoid extra lookups
 - Only one (or set of) endpoint(s) for authentication. Currently, /auth and /validate/check share the same code mostly. If it is about returning a jwt, when starting the authentication, the client can indicate if a jwt is required on success or not.
 
+- Failed authentications return status code 401.
+
 ## Response format
 - Which data should the response contain
