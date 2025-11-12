@@ -1,6 +1,7 @@
 # Collection of Notes regarding API v2
 * Use API versioning!
 * Use HTTP status codes correctly!
+* Use string error codes instead of integers for API responses. integers for database use.
 
 ## New API endpoints
 - Management endpoints can do operations on a collection, e.g. unassign/delete a number of tokens by their serial.
