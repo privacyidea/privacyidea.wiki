@@ -46,6 +46,8 @@ How do we ship privacyIDEA?
 
 [[Docker]]
 
+[[System Checks]]
+
 * [[Python Version Matrix]]
 * [[Database Version Matrix]]
 
