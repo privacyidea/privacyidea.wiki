@@ -15,5 +15,7 @@
 
 - Failed authentications return status code 401.
 
+- creating policy return "strange" value in "value".
+
 ## Response format
-- Which data should the response contain
+- Unified format for bulk operations as stated above
