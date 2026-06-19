@@ -15,7 +15,8 @@
 
 - Failed authentications return status code 401.
 
-- creating policy return "strange" value in "value".
+- creating policy returns "strange" value in "value".
+- Check which parameters should be able to take both a single value and a list value, and make uniform handling of those. example: currently its ``type`` and ``type_list`` for list param (added later) for /token/ or /container/. Should be just ``types`` which can process both.
 
 ## Response format
 - Unified format for bulk operations as stated above
